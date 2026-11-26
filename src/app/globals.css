@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-band: #F5F8FB;
+  --surface-card: #FFFFFF;
+  --border-hairline: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-navy: #0A2540;
+  --text-body: #333333;
+  --text-muted: #5A6A7E;
+  --accent-blue: #008DEB;
+  --accent-cyan: #0284C7;
+  --accent-amber: #D97706;
+  --grid-line: rgba(10, 37, 64, 0.035);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-body);
+}
+
+/* Subtle Technical Coordinate Grid */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Tactile micro-interaction for pill buttons & interactive elements */
+.btn-press {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-press {
+    transition: none;
+  }
+}
