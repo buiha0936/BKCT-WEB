@@ -173,103 +173,78 @@ export default function CoreTechAndSpectrum({ lang }: CoreTechAndSpectrumProps) 
   };
 
   return (
-    <section id="core-tech" className="py-20 bg-[#F5F8FB] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="core-tech" className="py-20 bg-white border-b border-slate-200">
+      <div className="container-fluid">
         {/* Section Heading */}
-        <div className="max-w-2xl mb-12 space-y-2">
-          <div className="font-mono text-xs font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
+        <div className="max-w-3xl mb-12 space-y-2.5">
+          <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
             {lang === "vi" ? "Công nghệ Lõi & Quang phổ" : "Core Technology & Spectroscopy"}
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.2]">
+          <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
             {lang === "vi"
               ? "Tự chủ Chuỗi Vật lý Bức xạ & Phân tích Phổ MCA"
               : "Radiation Physics Sovereignty & MCA Spectroscopy"}
           </h2>
         </div>
 
-        {/* Compact 2-Column Layout: Pillars Left (5 cols), Interactive Spectrum Right (7 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: 4 Engineering Pillars */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 divide-y divide-slate-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
+          {/* Left Column: 4 Engineering Pillars (5 cols) */}
+          <div className="lg:col-span-5 bg-[#F5F8FB] border border-slate-200 divide-y divide-slate-200">
             {pillars.map((item) => (
-              <div key={item.num} className="p-5 space-y-1.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[#008DEB]">{item.num}</span>
-                  <h3 className="text-sm font-bold text-[#0A2540]">
+              <div key={item.num} className="p-6 space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-sm font-bold text-[#008DEB]">{item.num}</span>
+                  <h3 className="text-base sm:text-lg font-bold text-[#0A2540]">
                     {lang === "vi" ? item.titleVi : item.titleEn}
                   </h3>
                 </div>
-                <p className="text-xs text-[#5A6A7E] leading-relaxed pl-6">
+                <p className="text-sm sm:text-base text-[#333333] leading-relaxed pl-7">
                   {lang === "vi" ? item.descVi : item.descEn}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* Right Column: Interactive Gamma/X-Ray Energy Spectrum Analyzer */}
+          {/* Right Column: Interactive Gamma/X-Ray Energy Spectrum Analyzer (7 cols) */}
           <div className="lg:col-span-7 border border-slate-200 bg-white overflow-hidden">
             {/* Controls Top Bar */}
-            <div className="p-3.5 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => setSelectedIsotope("cs137")}
-                  className={`btn-press px-3 py-1 rounded-full border text-[11px] ${
-                    selectedIsotope === "cs137"
-                      ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
-                      : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
-                  }`}
-                >
-                  Cs-137
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIsotope("co60")}
-                  className={`btn-press px-3 py-1 rounded-full border text-[11px] ${
-                    selectedIsotope === "co60"
-                      ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
-                      : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
-                  }`}
-                >
-                  Co-60
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIsotope("ba133")}
-                  className={`btn-press px-3 py-1 rounded-full border text-[11px] ${
-                    selectedIsotope === "ba133"
-                      ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
-                      : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
-                  }`}
-                >
-                  Ba-133
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIsotope("xray")}
-                  className={`btn-press px-3 py-1 rounded-full border text-[11px] ${
-                    selectedIsotope === "xray"
-                      ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
-                      : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
-                  }`}
-                >
-                  X-Ray 120 kVp
-                </button>
+            <div className="p-4 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2.5 font-mono text-xs sm:text-sm">
+              <div className="flex items-center gap-2 flex-wrap">
+                {(["cs137", "co60", "ba133", "xray"] as IsotopeId[]).map((iso) => (
+                  <button
+                    key={iso}
+                    type="button"
+                    onClick={() => setSelectedIsotope(iso)}
+                    className={`btn-press px-3.5 py-1.5 rounded-full border text-xs ${
+                      selectedIsotope === iso
+                        ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
+                        : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
+                    }`}
+                  >
+                    {iso === "cs137"
+                      ? "Cs-137"
+                      : iso === "co60"
+                        ? "Co-60"
+                        : iso === "ba133"
+                          ? "Ba-133"
+                          : "X-Ray 120 kVp"}
+                  </button>
+                ))}
               </div>
 
               <button
                 type="button"
                 onClick={() => setScaleMode(scaleMode === "linear" ? "log" : "linear")}
-                className="btn-press px-3 py-1 rounded-full border border-slate-200 bg-[#F5F8FB] text-[10px] text-[#0A2540] font-semibold"
+                className="btn-press px-3.5 py-1.5 rounded-full border border-slate-200 bg-[#F5F8FB] text-xs text-[#0A2540] font-semibold"
               >
                 {scaleMode === "linear" ? "Scale: LINEAR" : "Scale: LOG10"}
               </button>
             </div>
 
-            {/* Clean Light-Instrument Graph Viewport */}
-            <div className="p-4 bg-[#0B1220]">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-white/10 font-mono text-[11px] text-slate-300 font-tabular">
-                <div className="flex items-center gap-4">
+            {/* Graph Viewport */}
+            <div className="p-5 bg-[#0B1220]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-white/10 font-mono text-xs sm:text-sm text-slate-300 font-tabular">
+                <div className="flex items-center gap-5">
                   <span>
                     E: <strong className="text-sky-400">{activeReadout.energy.toFixed(1)} keV</strong>
                   </span>
@@ -280,7 +255,7 @@ export default function CoreTechAndSpectrum({ lang }: CoreTechAndSpectrumProps) 
                     Counts: <strong className="text-amber-400">{activeReadout.counts.toLocaleString("en-US")}</strong>
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-400">MCA 16,384 CHANNELS</span>
+                <span className="text-xs text-slate-400">MCA 16,384 CHANNELS</span>
               </div>
 
               <svg
@@ -406,7 +381,7 @@ export default function CoreTechAndSpectrum({ lang }: CoreTechAndSpectrumProps) 
               </svg>
             </div>
 
-            <div className="px-4 py-2.5 bg-white border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-[#5A6A7E]">
+            <div className="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between text-xs font-mono text-[#5A6A7E]">
               <span>NaI(Tl) + FPGA Digital Pulse Processing</span>
               <span className="text-[#008DEB] font-semibold">100 MSPS / 14-bit ADC</span>
             </div>

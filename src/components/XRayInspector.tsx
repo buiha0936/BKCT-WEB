@@ -52,25 +52,25 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
   return (
     <div className="w-full border border-slate-200 bg-white overflow-hidden">
       {/* Instrument Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-4 py-2.5 border-b border-slate-200 bg-[#F5F8FB] text-xs font-mono">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-5 py-3 border-b border-slate-200 bg-[#F5F8FB] text-sm font-mono">
         <span className="font-bold tracking-tight text-[#0A2540]">
           {lang === "vi" ? "MÔ PHỎNG LÁT CẮT MICRO-CT" : "MICRO-CT SLICE INSPECTOR"}
         </span>
-        <span className="text-[11px] text-[#5A6A7E] font-tabular">
+        <span className="text-xs sm:text-sm text-[#5A6A7E] font-tabular">
           120 kVp · 180 µA · Voxel 0.45 µm
         </span>
       </div>
 
-      {/* Radiographic Viewport (High-contrast dark canvas for X-ray/CT clarity) */}
+      {/* Radiographic Viewport */}
       <div className="relative aspect-4/3 w-full bg-[#0B1220] overflow-hidden flex items-center justify-center select-none">
         {showCrosshairs && (
           <div className="absolute inset-0 pointer-events-none z-20">
             <div className="absolute left-1/2 top-0 bottom-0 w-px bg-sky-400/25"></div>
             <div className="absolute top-1/2 left-0 right-0 h-px bg-sky-400/25"></div>
-            <div className="absolute top-3 left-3 text-[10px] font-mono text-slate-300 bg-[#0A2540]/85 px-2 py-0.5 border border-white/10">
+            <div className="absolute top-3 left-3 text-xs font-mono text-slate-300 bg-[#0A2540]/85 px-2.5 py-1 border border-white/10">
               FOV 45.0 × 45.0 mm · 2048 px
             </div>
-            <div className="absolute bottom-3 left-3 text-[10px] font-mono text-slate-300 bg-[#0A2540]/85 px-2 py-0.5 border border-white/10 font-tabular">
+            <div className="absolute bottom-3 left-3 text-xs font-mono text-slate-300 bg-[#0A2540]/85 px-2.5 py-1 border border-white/10 font-tabular">
               Z: {sliceZ.toFixed(2)} mm
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
         {/* Mode 1: Optical Surface View */}
         {viewMode === "optical" && (
           <div className="relative w-full h-full flex items-center justify-center p-6">
-            <svg className="w-full h-full max-w-[380px] max-h-[290px]" viewBox="0 0 400 320" fill="none">
+            <svg className="w-full h-full max-w-[440px] max-h-[340px]" viewBox="0 0 400 320" fill="none">
               <rect x="20" y="20" width="360" height="280" rx="2" fill="#0F3D2E" stroke="#10B981" strokeWidth="1.2" />
               <path d="M40 40 H160 V120 H200 M40 60 H140 V140 H200 M360 40 H260 V120 H200 M360 280 H260 V200 H200 M40 280 H140 V200 H200" stroke="#D97706" strokeWidth="1.8" strokeLinecap="round" />
               <rect x="110" y="70" width="180" height="180" rx="2" fill="#1E293B" stroke="#475569" strokeWidth="1.5" />
@@ -99,7 +99,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
                 </React.Fragment>
               ))}
             </svg>
-            <div className="absolute top-3 right-3 text-[10px] font-mono text-emerald-300 bg-[#0A2540]/85 px-2 py-0.5 border border-emerald-400/30">
+            <div className="absolute top-3 right-3 text-xs font-mono text-emerald-300 bg-[#0A2540]/85 px-2.5 py-1 border border-emerald-400/30">
               OPTICAL VIEW
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
         {/* Mode 2: X-Ray Transmission */}
         {viewMode === "xray" && (
           <div className="relative w-full h-full flex items-center justify-center p-6">
-            <svg className="w-full h-full max-w-[380px] max-h-[290px]" viewBox="0 0 400 320" fill="none">
+            <svg className="w-full h-full max-w-[440px] max-h-[340px]" viewBox="0 0 400 320" fill="none">
               <defs>
                 <radialGradient id="xrayTrans" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.35" />
@@ -141,10 +141,10 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
                 ))
               )}
             </svg>
-            <div className="absolute bottom-3 right-3 bg-[#0A2540]/90 border border-sky-400/30 px-2.5 py-1.5 font-mono text-[10px] text-slate-200 font-tabular">
+            <div className="absolute bottom-3 right-3 bg-[#0A2540]/90 border border-sky-400/30 px-3 py-1.5 font-mono text-xs text-slate-200 font-tabular">
               I/I₀ = 0.418 · µ = 1.48 cm⁻¹
             </div>
-            <div className="absolute top-3 right-3 text-[10px] font-mono text-sky-300 bg-[#0A2540]/85 px-2 py-0.5 border border-sky-400/30">
+            <div className="absolute top-3 right-3 text-xs font-mono text-sky-300 bg-[#0A2540]/85 px-2.5 py-1 border border-sky-400/30">
               X-RAY TRANSMISSION
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
         {/* Mode 3: 3D CT Cross-Section & AI Defect Map */}
         {viewMode === "ct_defect" && (
           <div className="relative w-full h-full flex items-center justify-center p-4">
-            <svg className="w-full h-full max-w-[400px] max-h-[290px]" viewBox="0 0 400 300" fill="none">
+            <svg className="w-full h-full max-w-[460px] max-h-[340px]" viewBox="0 0 400 300" fill="none">
               <defs>
                 <pattern id="ctGrid" width="10" height="10" patternUnits="userSpaceOnUse">
                   <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#1E293B" strokeWidth="0.6" />
@@ -215,7 +215,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
                 </text>
               </g>
             </svg>
-            <div className="absolute top-3 right-3 text-[10px] font-mono text-amber-300 bg-[#0A2540]/85 px-2 py-0.5 border border-amber-400/30">
+            <div className="absolute top-3 right-3 text-xs font-mono text-amber-300 bg-[#0A2540]/85 px-2.5 py-1 border border-amber-400/30">
               3D CT SLICE &amp; AI DEFECT MAP
             </div>
           </div>
@@ -223,36 +223,39 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
       </div>
 
       {/* Controls & Readout Footer */}
-      <div className="p-4 bg-white space-y-3 border-t border-slate-200">
+      <div className="p-5 bg-white space-y-4 border-t border-slate-200">
         {/* 3 Mode Pill Buttons */}
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-2.5">
           <button
             type="button"
             onClick={() => setViewMode("optical")}
-            className={`btn-press py-1.5 px-2 rounded-full text-[11px] font-medium border text-center ${viewMode === "optical"
-              ? "bg-[#008DEB] text-white border-[#008DEB] font-semibold"
-              : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
-              }`}
+            className={`btn-press py-2 px-3 rounded-full text-xs sm:text-sm font-medium border text-center ${
+              viewMode === "optical"
+                ? "bg-[#008DEB] text-white border-[#008DEB] font-semibold"
+                : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
+            }`}
           >
             {lang === "vi" ? "1. Quang học" : "1. Optical"}
           </button>
           <button
             type="button"
             onClick={() => setViewMode("xray")}
-            className={`btn-press py-1.5 px-2 rounded-full text-[11px] font-medium border text-center ${viewMode === "xray"
-              ? "bg-[#008DEB] text-white border-[#008DEB] font-semibold"
-              : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
-              }`}
+            className={`btn-press py-2 px-3 rounded-full text-xs sm:text-sm font-medium border text-center ${
+              viewMode === "xray"
+                ? "bg-[#008DEB] text-white border-[#008DEB] font-semibold"
+                : "bg-white border-slate-200 text-[#333333] hover:border-[#008DEB]"
+            }`}
           >
             {lang === "vi" ? "2. Xuyên thấu X-Ray" : "2. X-Ray"}
           </button>
           <button
             type="button"
             onClick={() => setViewMode("ct_defect")}
-            className={`btn-press py-1.5 px-2 rounded-full text-[11px] font-medium border text-center ${viewMode === "ct_defect"
-              ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
-              : "bg-white border-slate-200 text-[#333333] hover:border-[#0A2540]"
-              }`}
+            className={`btn-press py-2 px-3 rounded-full text-xs sm:text-sm font-medium border text-center ${
+              viewMode === "ct_defect"
+                ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
+                : "bg-white border-slate-200 text-[#333333] hover:border-[#0A2540]"
+            }`}
           >
             {lang === "vi" ? "3. Lát cắt CT & AI" : "3. CT & AI"}
           </button>
@@ -261,7 +264,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
         {/* Z-Slice Depth Slider */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <div className="flex items-center gap-3 flex-1">
-            <span className="font-mono text-xs text-[#5A6A7E] whitespace-nowrap">
+            <span className="font-mono text-sm text-[#5A6A7E] whitespace-nowrap">
               Z-Slice: <strong className="text-[#0A2540] font-tabular">{sliceZ.toFixed(2)} mm</strong>
             </span>
             <input
@@ -271,7 +274,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
               step="0.05"
               value={sliceZ}
               onChange={(e) => setSliceZ(parseFloat(e.target.value))}
-              className="w-full h-1.5 bg-slate-200 rounded-full appearance-none cursor-pointer accent-[#008DEB]"
+              className="w-full h-2 bg-slate-200 rounded-full appearance-none cursor-pointer accent-[#008DEB]"
               aria-label="CT slice depth"
             />
           </div>
@@ -279,7 +282,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
           <button
             type="button"
             onClick={() => setShowCrosshairs(!showCrosshairs)}
-            className="btn-press px-3 py-1 font-mono text-[10px] rounded-full border border-slate-200 bg-[#F5F8FB] text-[#5A6A7E] hover:text-[#0A2540]"
+            className="btn-press px-3.5 py-1.5 font-mono text-xs rounded-full border border-slate-200 bg-[#F5F8FB] text-[#5A6A7E] hover:text-[#0A2540]"
           >
             {showCrosshairs ? "Grid: ON" : "Grid: OFF"}
           </button>
@@ -287,16 +290,16 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
 
         {/* Selected Defect Readout */}
         {viewMode === "ct_defect" && (
-          <div className="p-3 bg-[#F5F8FB] border border-slate-200 text-xs space-y-1">
+          <div className="p-3.5 bg-[#F5F8FB] border border-slate-200 text-sm space-y-1">
             <div className="flex items-center justify-between gap-2">
               <span className="font-bold text-[#0A2540]">
                 {lang === "vi" ? activeDefect.nameVi : activeDefect.nameEn}
               </span>
-              <span className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border ${activeDefect.badgeClass}`}>
+              <span className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-full border ${activeDefect.badgeClass}`}>
                 {activeDefect.status}
               </span>
             </div>
-            <div className="font-mono text-[11px] text-[#5A6A7E] flex flex-wrap gap-x-4 font-tabular">
+            <div className="font-mono text-xs text-[#5A6A7E] flex flex-wrap gap-x-4 font-tabular">
               <span>{activeDefect.coords}</span>
               <span className="text-[#0A2540] font-medium">
                 {lang === "vi" ? activeDefect.severityVi : activeDefect.severityEn}

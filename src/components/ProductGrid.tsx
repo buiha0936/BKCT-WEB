@@ -1,26 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 
 interface ProductGridProps {
   lang: "vi" | "en";
+  activeTab: number;
+  setActiveTab: (idx: number) => void;
 }
 
-export default function ProductGrid({ lang }: ProductGridProps) {
-  const [activeTab, setActiveTab] = useState<number>(0);
-
+export default function ProductGrid({
+  lang,
+  activeTab,
+  setActiveTab,
+}: ProductGridProps) {
   const products = [
     {
-      id: "micro-ct",
+      id: "ct-tomography",
       code: "01",
-      categoryVi: "Chẩn đoán 3D độ phân giải cao",
-      categoryEn: "High-Resolution 3D Tomography",
-      nameVi: "Hệ thiết bị Micro-CT & Cone-Beam CT",
-      nameEn: "Micro-CT & Cone-Beam CT Systems",
-      summaryVi: "Tái tạo ảnh cắt lớp vi tính 3D liều thấp bằng Học sâu Vật lý, phân tích vi cấu trúc và khuyết tật không phá hủy.",
-      summaryEn: "Low-dose 3D computed tomography powered by Physics-Informed Deep Learning for non-destructive inspection.",
+      categoryVi: "Chụp cắt lớp 3D",
+      categoryEn: "3D Computed Tomography",
+      nameVi: "Thiết bị chụp hình cắt lớp CT",
+      nameEn: "CT Tomography Systems",
+      summaryVi:
+        "Hệ thống Micro-CT và Cone-Beam CT độ phân giải cao, tái tạo ảnh 3D liều thấp bằng Học sâu Vật lý.",
+      summaryEn:
+        "High-resolution Micro-CT & Cone-Beam CT systems with low-dose 3D reconstruction powered by Physics-Informed AI.",
       schematicSvg: (
-        <svg className="w-full h-36" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full h-40" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="45" width="52" height="50" fill="#0A2540" stroke="#008DEB" strokeWidth="1.2" />
           <text x="46" y="68" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">X-TUBE</text>
           <text x="46" y="80" fill="#38BDF8" fontSize="7" fontFamily="monospace" textAnchor="middle">&lt;1µm</text>
@@ -44,14 +50,16 @@ export default function ProductGrid({ lang }: ProductGridProps) {
         {
           featureVi: "Nguồn phát tia X",
           featureEn: "X-Ray Source",
-          spec: "20 – 160 kVp Microfocus (< 1.0 µm)",
+          specVi: "20 – 160 kVp Microfocus (< 1.0 µm)",
+          specEn: "20 – 160 kVp Microfocus (< 1.0 µm)",
           benefitVi: "Quan sát rõ chi tiết vi mô dưới 0.5 µm",
           benefitEn: "Resolves sub-0.5 µm internal features",
         },
         {
           featureVi: "Tái tạo thể tích 3D",
           featureEn: "3D Reconstruction",
-          spec: "Sparse-View AI + FDK",
+          specVi: "Sparse-View AI + FDK",
+          specEn: "Sparse-View AI + FDK",
           benefitVi: "Giảm thời gian quét và liều chiếu mẫu",
           benefitEn: "Reduces scan time and radiation dose",
         },
@@ -66,7 +74,8 @@ export default function ProductGrid({ lang }: ProductGridProps) {
         {
           featureVi: "Định dạng xuất",
           featureEn: "Data Export",
-          spec: "DICOM, VGI, STL, Raw Voxel",
+          specVi: "DICOM, VGI, STL, Raw Voxel",
+          specEn: "DICOM, VGI, STL, Raw Voxel",
           benefitVi: "Tương thích phần mềm mô phỏng CAD/CAE",
           benefitEn: "Direct CAD/CAE digital twin integration",
         },
@@ -75,16 +84,18 @@ export default function ProductGrid({ lang }: ProductGridProps) {
       applicationsEn: "Semiconductor BGA inspection, biological specimens, geological cores, and battery electrodes.",
     },
     {
-      id: "inline-xray",
+      id: "radiation-imaging",
       code: "02",
-      categoryVi: "Kiểm định dây chuyền tự động",
-      categoryEn: "Automated In-Line Inspection",
-      nameVi: "Thiết bị soi chiếu tia X công nghiệp",
-      nameEn: "Industrial In-Line X-Ray Systems",
-      summaryVi: "Kiểm tra 100% dị vật trong thực phẩm, nông sản, thủy sản và phân loại khoáng sản tốc độ cao trên băng tải.",
-      summaryEn: "100% in-line foreign body detection for food/seafood and high-speed dual-energy mineral sorting.",
+      categoryVi: "Chụp ảnh xuyên thấu",
+      categoryEn: "Radiographic Imaging",
+      nameVi: "Thiết bị chụp ảnh bức xạ",
+      nameEn: "Radiation Imaging Systems",
+      summaryVi:
+        "Hệ thống chụp ảnh tia X công nghiệp In-line và kiểm tra không phá hủy tốc độ cao với cảm biến năng lượng kép.",
+      summaryEn:
+        "High-speed industrial X-ray radiography and dual-energy non-destructive imaging systems.",
       schematicSvg: (
-        <svg className="w-full h-36" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full h-40" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="75" width="320" height="10" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1" />
           <circle cx="32" cy="80" r="3.5" fill="#5A6A7E" />
           <circle cx="328" cy="80" r="3.5" fill="#5A6A7E" />
@@ -145,14 +156,16 @@ export default function ProductGrid({ lang }: ProductGridProps) {
     {
       id: "radiation-detectors",
       code: "03",
-      categoryVi: "Nội địa hóa phần cứng hạt nhân",
-      categoryEn: "Nuclear Sensors & Electronics",
-      nameVi: "Đầu dò bức xạ & Thiết bị đo lường",
-      nameEn: "Radiation Detectors & Nuclear Electronics",
-      summaryVi: "Chế tạo đầu dò nhấp nháy, ống đếm GM, mạch điện tử hạt nhân FPGA tốc độ cao, bộ đo thời gian TDC và MCA 16K.",
-      summaryEn: "Scintillation detectors, GM tubes, high-speed FPGA nuclear electronics, TDC, and 16K-channel MCA.",
+      categoryVi: "Cảm biến hạt nhân",
+      categoryEn: "Nuclear Sensors",
+      nameVi: "Đầu dò bức xạ",
+      nameEn: "Radiation Detectors",
+      summaryVi:
+        "Chế tạo đầu dò nhấp nháy NaI(Tl), CsI(Tl), SiPM/PMT và ống đếm GM kết hợp mạch xử lý xung FPGA đa kênh.",
+      summaryEn:
+        "Scintillation detectors NaI(Tl), CsI(Tl), SiPM/PMT arrays, and GM probes with fast FPGA pulse processing.",
       schematicSvg: (
-        <svg className="w-full h-36" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full h-40" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M 15 70 Q 30 60 45 70 T 75 70" stroke="#D97706" strokeWidth="1.5" />
           <text x="45" y="55" fill="#D97706" fontSize="8" fontFamily="monospace" textAnchor="middle">γ / X-Ray</text>
 
@@ -179,7 +192,8 @@ export default function ProductGrid({ lang }: ProductGridProps) {
         {
           featureVi: "Tinh thể & Đầu dò",
           featureEn: "Detector Probes",
-          spec: "NaI(Tl), CsI(Tl), SiPM / PMT, GM",
+          specVi: "NaI(Tl), CsI(Tl), SiPM / PMT, GM",
+          specEn: "NaI(Tl), CsI(Tl), SiPM / PMT, GM",
           benefitVi: "Tối ưu độ nhạy theo dải năng lượng mục tiêu",
           benefitEn: "Tuned sensitivity across target energy bands",
         },
@@ -212,16 +226,18 @@ export default function ProductGrid({ lang }: ProductGridProps) {
       applicationsEn: "Gamma spectroscopy labs, nuclear medicine assay, and radiation portal monitoring.",
     },
     {
-      id: "radiation-safety",
+      id: "industrial-control",
       code: "04",
-      categoryVi: "An toàn bức xạ 24/7",
-      categoryEn: "24/7 Radiation Safety",
-      nameVi: "Hệ thống giám sát an toàn bức xạ",
-      nameEn: "Continuous Radiation Safety Network",
-      summaryVi: "Mạng cảm biến không dây LoRaWAN/RS485 cảnh báo vượt ngưỡng 24/7 cho bệnh viện, cơ sở chiếu xạ và môi trường.",
-      summaryEn: "Wireless LoRaWAN/RS485 sensor network providing 24/7 threshold alerts for hospitals and irradiation sites.",
+      categoryVi: "Đo lường & Điều khiển",
+      categoryEn: "Industrial Control",
+      nameVi: "Thiết bị đo lường điều khiển bức xạ trong công nghiệp",
+      nameEn: "Industrial Radiation Measurement & Control",
+      summaryVi:
+        "Mạng cảm biến đo mức, đo mật độ, giám sát suất liều LoRaWAN/RS485 và điều khiển tự động quy trình 24/7.",
+      summaryEn:
+        "Industrial radiometric gauging, LoRaWAN/RS485 dose monitoring, and automated process control 24/7.",
       schematicSvg: (
-        <svg className="w-full h-36" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full h-40" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="24" y="30" width="60" height="36" fill="#F5F8FB" stroke="#008DEB" strokeWidth="1.2" />
           <text x="54" y="46" fill="#0A2540" fontSize="7.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">NODE 01</text>
           <text x="54" y="57" fill="#008DEB" fontSize="7" fontFamily="monospace" textAnchor="middle">0.12 µSv/h</text>
@@ -238,32 +254,34 @@ export default function ProductGrid({ lang }: ProductGridProps) {
 
           <path d="M 210 70 H 246" stroke="#5A6A7E" strokeWidth="1.2" />
           <rect x="246" y="36" width="96" height="68" fill="#0A2540" stroke="#008DEB" strokeWidth="1.2" />
-          <text x="294" y="62" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">SCADA SERVER</text>
-          <text x="294" y="76" fill="#38BDF8" fontSize="7" fontFamily="monospace" textAnchor="middle">24/7 LOG &amp; ALARM</text>
+          <text x="294" y="62" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">SCADA / PLC</text>
+          <text x="294" y="76" fill="#38BDF8" fontSize="7" fontFamily="monospace" textAnchor="middle">24/7 CONTROL</text>
         </svg>
       ),
       specs: [
         {
           featureVi: "Dải đo suất liều",
           featureEn: "Dose Rate Range",
-          spec: "0.01 µSv/h – 10 Sv/h",
+          specVi: "0.01 µSv/h – 10 Sv/h",
+          specEn: "0.01 µSv/h – 10 Sv/h",
           benefitVi: "Bao phủ từ phông môi trường đến ngưỡng sự cố",
           benefitEn: "Covers ambient background up to incident levels",
         },
         {
           featureVi: "Dải năng lượng",
           featureEn: "Energy Response",
-          spec: "20 keV – 3.0 MeV (X-Ray & Gamma)",
+          specVi: "20 keV – 3.0 MeV (X-Ray & Gamma)",
+          specEn: "20 keV – 3.0 MeV (X-Ray & Gamma)",
           benefitVi: "Phù hợp cả phòng X-quang y tế lẫn nguồn Gamma",
           benefitEn: "Suitable for medical X-ray and gamma sources",
         },
         {
           featureVi: "Truyền thông mạng",
           featureEn: "Connectivity",
-          specVi: "LoRaWAN tầm xa / RS485 Modbus",
-          specEn: "Long-range LoRaWAN / RS485 Modbus",
-          benefitVi: "Triển khai linh hoạt không cần đi dây phức tạp",
-          benefitEn: "Flexible deployment without heavy cabling",
+          specVi: "LoRaWAN tầm xa / RS485 Modbus / PLC",
+          specEn: "Long-range LoRaWAN / RS485 / PLC",
+          benefitVi: "Kết nối trực tiếp vào hệ thống điều khiển nhà máy",
+          benefitEn: "Integrates directly into factory SCADA/PLC",
         },
         {
           featureVi: "Cảnh báo & Lưu trữ",
@@ -274,30 +292,30 @@ export default function ProductGrid({ lang }: ProductGridProps) {
           benefitEn: "Immediate response upon threshold breach",
         },
       ],
-      applicationsVi: "Khoa Y học hạt nhân & Xạ trị bệnh viện, cơ sở chiếu xạ công nghiệp, trạm quan trắc môi trường.",
-      applicationsEn: "Hospital radiotherapy & nuclear medicine suites, industrial irradiators, environmental stations.",
+      applicationsVi: "Khoa Y học hạt nhân & Xạ trị bệnh viện, nhà máy công nghiệp nặng, cơ sở chiếu xạ và quan trắc môi trường.",
+      applicationsEn: "Hospital radiotherapy suites, heavy industrial plants, irradiators, and environmental stations.",
     },
   ];
 
-  const current = products[activeTab];
+  const current = products[activeTab] || products[0];
 
   return (
     <section id="products" className="py-20 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-fluid">
         {/* Section Heading */}
-        <div className="max-w-2xl mb-12 space-y-2">
-          <div className="font-mono text-xs font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
-            {lang === "vi" ? "Giải pháp & Thiết bị" : "Systems & Solutions"}
+        <div className="max-w-3xl mb-12 space-y-2.5">
+          <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
+            {lang === "vi" ? "Sản phẩm & Giải pháp" : "Products & Solutions"}
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.2]">
+          <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
             {lang === "vi"
-              ? "4 Dòng Hệ thống Trọng tâm của BKCT"
-              : "Four Core Technology Platforms"}
+              ? "4 Dòng Sản phẩm Mũi nhọn của BKCT"
+              : "Four Flagship Product Lines"}
           </h2>
         </div>
 
-        {/* 4 Flat Selector Cards (Bruker 0px-radius clean teaser rhythm) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 mb-10">
+        {/* 4 Flat Selector Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border border-slate-200 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 mb-10">
           {products.map((p, idx) => {
             const isActive = activeTab === idx;
             return (
@@ -305,13 +323,14 @@ export default function ProductGrid({ lang }: ProductGridProps) {
                 key={p.id}
                 type="button"
                 onClick={() => setActiveTab(idx)}
-                className={`p-6 text-left transition-colors flex flex-col justify-between gap-4 border-t-2 ${isActive
-                  ? "bg-[#F5F8FB] border-t-[#008DEB]"
-                  : "bg-white border-t-transparent hover:bg-slate-50/70"
-                  }`}
+                className={`p-7 text-left transition-colors flex flex-col justify-between gap-5 border-t-4 ${
+                  isActive
+                    ? "bg-[#F5F8FB] border-t-[#008DEB]"
+                    : "bg-white border-t-transparent hover:bg-slate-50/70"
+                }`}
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between font-mono text-[11px]">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between font-mono text-xs">
                     <span className={isActive ? "text-[#008DEB] font-bold" : "text-[#5A6A7E]"}>
                       {p.code}
                     </span>
@@ -319,15 +338,15 @@ export default function ProductGrid({ lang }: ProductGridProps) {
                       {lang === "vi" ? p.categoryVi : p.categoryEn}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#0A2540] leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#0A2540] leading-snug">
                     {lang === "vi" ? p.nameVi : p.nameEn}
                   </h3>
-                  <p className="text-xs text-[#5A6A7E] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#5A6A7E] leading-relaxed">
                     {lang === "vi" ? p.summaryVi : p.summaryEn}
                   </p>
                 </div>
 
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.8px] text-[#008DEB]">
+                <div className="font-mono text-xs font-bold uppercase tracking-[0.8px] text-[#008DEB]">
                   {isActive
                     ? lang === "vi"
                       ? "Đang xem chi tiết"
@@ -341,15 +360,15 @@ export default function ProductGrid({ lang }: ProductGridProps) {
           })}
         </div>
 
-        {/* Selected Product Detail Panel (Schematic + 3-Column Spec Table) */}
+        {/* Selected Product Detail Panel */}
         <div className="border border-slate-200 bg-white">
-          <div className="px-6 py-4 border-b border-slate-200 bg-[#F5F8FB] flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-lg sm:text-xl font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)]">
+          <div className="px-6 sm:px-8 py-5 border-b border-slate-200 bg-[#F5F8FB] flex flex-wrap items-center justify-between gap-4">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)]">
               {lang === "vi" ? current.nameVi : current.nameEn}
             </h3>
             <a
               href="#contact"
-              className="btn-press px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-[1.2px] bg-[#008DEB] text-white hover:bg-[#0A2540]"
+              className="btn-press px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-[1.2px] bg-[#008DEB] text-white hover:bg-[#0A2540]"
             >
               {lang === "vi" ? "Yêu cầu Tài liệu Kỹ thuật" : "Request Technical Sheet"}
             </a>
@@ -357,9 +376,9 @@ export default function ProductGrid({ lang }: ProductGridProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
             {/* Left: Schematic & Applications (5 cols) */}
-            <div className="lg:col-span-5 p-6 space-y-5 flex flex-col justify-between">
+            <div className="lg:col-span-5 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#5A6A7E]">
+                <div className="font-mono text-xs uppercase tracking-wider text-[#5A6A7E]">
                   {lang === "vi" ? "Sơ đồ nguyên lý cấu trúc" : "System Architecture"}
                 </div>
                 <div className="p-4 border border-slate-200 bg-[#F5F8FB]/60">
@@ -367,31 +386,31 @@ export default function ProductGrid({ lang }: ProductGridProps) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#0A2540] font-bold mb-1">
+              <div className="pt-5 border-t border-slate-100">
+                <div className="font-mono text-xs uppercase tracking-wider text-[#0A2540] font-bold mb-1.5">
                   {lang === "vi" ? "Ứng dụng điển hình" : "Typical Applications"}
                 </div>
-                <p className="text-xs sm:text-sm text-[#333333] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#333333] leading-relaxed">
                   {lang === "vi" ? current.applicationsVi : current.applicationsEn}
                 </p>
               </div>
             </div>
 
             {/* Right: 3-Column Specification Table (7 cols) */}
-            <div className="lg:col-span-7 p-6 overflow-x-auto">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-[#5A6A7E] mb-3">
+            <div className="lg:col-span-7 p-6 sm:p-8 overflow-x-auto">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#5A6A7E] mb-4">
                 {lang === "vi" ? "Bảng thông số đặc trưng" : "Key Specifications"}
               </div>
-              <table className="w-full text-left text-xs border-collapse">
+              <table className="w-full text-left text-sm sm:text-base border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-[#5A6A7E] font-mono text-[11px] uppercase">
-                    <th className="py-3 pr-4 font-semibold">
+                  <tr className="border-b border-slate-200 text-[#5A6A7E] font-mono text-xs uppercase">
+                    <th className="py-3.5 pr-4 font-semibold">
                       {lang === "vi" ? "Thành phần" : "Feature"}
                     </th>
-                    <th className="py-3 px-4 font-semibold">
+                    <th className="py-3.5 px-4 font-semibold">
                       {lang === "vi" ? "Thông số" : "Specification"}
                     </th>
-                    <th className="py-3 pl-4 font-semibold">
+                    <th className="py-3.5 pl-4 font-semibold">
                       {lang === "vi" ? "Giá trị ứng dụng" : "Benefit"}
                     </th>
                   </tr>
@@ -399,13 +418,13 @@ export default function ProductGrid({ lang }: ProductGridProps) {
                 <tbody className="divide-y divide-slate-100 font-tabular">
                   {current.specs.map((row, rIdx) => (
                     <tr key={rIdx} className="hover:bg-[#F5F8FB]/60">
-                      <td className="py-3.5 pr-4 font-semibold text-[#0A2540] whitespace-nowrap">
+                      <td className="py-4 pr-4 font-semibold text-[#0A2540] whitespace-nowrap">
                         {lang === "vi" ? row.featureVi : row.featureEn}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-[#008DEB] font-medium">
-                        {"specVi" in row ? (lang === "vi" ? row.specVi : row.specEn) : row.spec}
+                      <td className="py-4 px-4 font-mono text-[#008DEB] font-medium">
+                        {lang === "vi" ? row.specVi : row.specEn}
                       </td>
-                      <td className="py-3.5 pl-4 text-[#333333]">
+                      <td className="py-4 pl-4 text-[#333333]">
                         {lang === "vi" ? row.benefitVi : row.benefitEn}
                       </td>
                     </tr>

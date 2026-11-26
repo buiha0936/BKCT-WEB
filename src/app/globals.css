@@ -19,11 +19,45 @@ html {
   color-scheme: light;
   scroll-behavior: smooth;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  /* Scale base rem slightly for better legibility across portrait & landscape screens */
+  font-size: clamp(16px, 0.35vw + 14px, 20px);
 }
 
 body {
   background-color: var(--bg-page);
   color: var(--text-body);
+  overflow-x: hidden;
+}
+
+/* Fluid container: fills wide landscape screens (~92-94%) while staying clean on portrait/mobile */
+.container-fluid {
+  width: 100%;
+  max-width: 1800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-fluid {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-fluid {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container-fluid {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
 }
 
 /* Subtle Technical Coordinate Grid */
