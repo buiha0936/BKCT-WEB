@@ -3,17 +3,23 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import type { AboutTabId } from "./Navbar";
+import type { ContentArticle, SiteContent } from "@/lib/content";
+import { FolderArticleList } from "./FolderArticleList";
 
 interface CompanyProfileProps {
   lang: "vi" | "en";
   activeAboutTab: AboutTabId;
   setActiveAboutTab: (tab: AboutTabId) => void;
+  aboutArticles: SiteContent["about"];
+  onOpenArticle: (article: ContentArticle) => void;
 }
 
 export default function CompanyProfile({
   lang,
   activeAboutTab,
   setActiveAboutTab,
+  aboutArticles,
+  onOpenArticle,
 }: CompanyProfileProps) {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [sampleType, setSampleType] = useState("ct");
@@ -150,6 +156,12 @@ export default function CompanyProfile({
                   </ul>
                 </div>
               </div>
+
+              <FolderArticleList
+                articles={aboutArticles.profile}
+                lang={lang}
+                onOpenArticle={onOpenArticle}
+              />
             </div>
           )}
 
@@ -206,6 +218,12 @@ export default function CompanyProfile({
                   </p>
                 </div>
               </div>
+
+              <FolderArticleList
+                articles={aboutArticles.factory}
+                lang={lang}
+                onOpenArticle={onOpenArticle}
+              />
             </div>
           )}
 
@@ -262,6 +280,12 @@ export default function CompanyProfile({
                   </p>
                 </div>
               </div>
+
+              <FolderArticleList
+                articles={aboutArticles.certificate}
+                lang={lang}
+                onOpenArticle={onOpenArticle}
+              />
             </div>
           )}
         </div>

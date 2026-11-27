@@ -1,17 +1,22 @@
 "use client";
 
 import React from "react";
+import type { ContentArticle, SiteContent } from "@/lib/content";
 
 interface ProductGridProps {
   lang: "vi" | "en";
   activeTab: number;
   setActiveTab: (idx: number) => void;
+  productArticles: SiteContent["products"];
+  onOpenArticle: (article: ContentArticle) => void;
 }
 
 export default function ProductGrid({
   lang,
   activeTab,
   setActiveTab,
+  productArticles,
+  onOpenArticle,
 }: ProductGridProps) {
   const products = [
     {
@@ -298,6 +303,14 @@ export default function ProductGrid({
   ];
 
   const current = products[activeTab] || products[0];
+  const currentArticles =
+    activeTab === 0
+      ? productArticles.ct
+      : activeTab === 1
+        ? productArticles.imaging
+        : activeTab === 2
+          ? productArticles.detector
+          : productArticles.industrial;
 
   return (
     <section id="products" className="py-20 bg-white border-b border-slate-200">
@@ -433,6 +446,44 @@ export default function ProductGrid({
               </table>
             </div>
           </div>
+
+          {/* Articles loaded from this product's content/san-pham/* folder */}
+          {currentArticles.length > 0 && (
+            <div className="p-6 sm:p-8 border-t border-slate-200 bg-[#F5F8FB] space-y-4">
+              <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#008DEB]">
+                {lang === "vi"
+                  ? "Bài viết & Giới thiệu Sản phẩm"
+                  : "Product Articles & Technical Briefs"}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {currentArticles.map((art) => (
+                  <div
+                    key={art.id}
+                    className="bg-white border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-[#008DEB] transition-colors"
+                  >
+                    <div className="space-y-2">
+                      <div className="font-mono text-xs text-[#5A6A7E] font-tabular">
+                        {art.date}
+                      </div>
+                      <h4 className="text-base sm:text-lg font-bold text-[#0A2540]">
+                        {lang === "vi" ? art.titleVi : art.titleEn}
+                      </h4>
+                      <p className="text-sm text-[#333333] leading-relaxed">
+                        {lang === "vi" ? art.summaryVi : art.summaryEn}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onOpenArticle(art)}
+                      className="self-start font-mono text-xs font-bold uppercase tracking-[0.8px] text-[#008DEB] hover:text-[#0A2540]"
+                    >
+                      {lang === "vi" ? "Xem chi tiết →" : "Read brief →"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
