@@ -19,7 +19,7 @@ export function FolderArticleList({
   return (
     <div className="pt-6 border-t border-slate-200 space-y-4">
       <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#008DEB]">
-        {lang === "vi" ? "Tài liệu & Bài viết bổ sung" : "Additional Briefs & Documents"}
+        {lang === "vi" ? "Tài liệu và Bài viết bổ sung" : "Additional Briefs and Documents"}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {articles.map((art) => (
