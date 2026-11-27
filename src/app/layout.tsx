@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Roboto, Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { LangProvider } from "@/components/LangProvider";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -22,7 +25,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "BKCT | Tinh hoa Vật lý - Trí tuệ Việt Nam",
   description:
-    "Công ty Cổ phần Công nghệ BKCT — Nghiên cứu, thiết kế và chế tạo hệ thống chụp cắt lớp điện toán chùm tia hình nón (CBCT), Micro-CT, soi chiếu tia X công nghiệp và đầu dò bức xạ.",
+    "Công ty Cổ phần Công nghệ BKCT — Nghiên cứu, thiết kế và chế tạo hệ thống chụp cắt lớp điện toán chùm tia hình nón (CBCT), Micro-CT, thiết bị chụp ảnh bức xạ, đầu dò bức xạ và thiết bị đo lường điều khiển bức xạ trong công nghiệp.",
   keywords: [
     "BKCT",
     "Tinh hoa Vật lý - Trí tuệ Việt Nam",
@@ -46,7 +49,11 @@ export default function RootLayout({
       className={`${roboto.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-roboto)] bg-white text-[#333333] selection:bg-[#008DEB]/15 selection:text-[#0A2540]">
-        {children}
+        <LangProvider>
+          <Navbar />
+          <div className="flex-1 flex flex-col">{children}</div>
+          <Footer />
+        </LangProvider>
       </body>
     </html>
   );

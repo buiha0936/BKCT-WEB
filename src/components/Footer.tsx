@@ -2,19 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
-import type { AboutTabId } from "./Navbar";
+import Link from "next/link";
+import { useLang } from "./LangProvider";
+import { PRODUCT_LINES } from "@/data/products";
 
-interface FooterProps {
-  lang: "vi" | "en";
-  onSelectProduct: (idx: number) => void;
-  onSelectAboutTab: (tab: AboutTabId) => void;
-}
+export default function Footer() {
+  const { lang } = useLang();
 
-export default function Footer({
-  lang,
-  onSelectProduct,
-  onSelectAboutTab,
-}: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -25,7 +19,7 @@ export default function Footer({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 items-start">
           {/* Brand & Bilingual Slogan */}
           <div className="space-y-4">
-            <div className="inline-block bg-white px-3.5 py-2 rounded-xs">
+            <Link href="/" className="inline-block bg-white px-3.5 py-2 rounded-xs">
               <Image
                 src="/logo.png"
                 alt="BKCT Logo"
@@ -33,7 +27,7 @@ export default function Footer({
                 height={71}
                 className="h-8 w-auto object-contain"
               />
-            </div>
+            </Link>
             <div className="space-y-1">
               <div className="font-bold text-white text-sm sm:text-base">
                 Tinh hoa Vật lý — Trí tuệ Việt Nam
@@ -50,54 +44,44 @@ export default function Footer({
               {lang === "vi" ? "Sản phẩm" : "Products"}
             </div>
             <ul className="space-y-2.5 text-slate-300">
-              <li>
-                <a href="#products" onClick={() => onSelectProduct(0)} className="hover:text-[#38BDF8] transition-colors">
-                  {lang === "vi" ? "Thiết bị chụp hình cắt lớp CT" : "CT Tomography Systems"}
-                </a>
-              </li>
-              <li>
-                <a href="#products" onClick={() => onSelectProduct(1)} className="hover:text-[#38BDF8] transition-colors">
-                  {lang === "vi" ? "Thiết bị chụp ảnh bức xạ" : "Radiation Imaging Systems"}
-                </a>
-              </li>
-              <li>
-                <a href="#products" onClick={() => onSelectProduct(2)} className="hover:text-[#38BDF8] transition-colors">
-                  {lang === "vi" ? "Đầu dò bức xạ" : "Radiation Detectors"}
-                </a>
-              </li>
-              <li>
-                <a href="#products" onClick={() => onSelectProduct(3)} className="hover:text-[#38BDF8] transition-colors">
-                  {lang === "vi" ? "Thiết bị đo lường điều khiển bức xạ" : "Industrial Radiation Control"}
-                </a>
-              </li>
+              {PRODUCT_LINES.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/san-pham/${p.slug}`}
+                    className="hover:text-[#38BDF8] transition-colors"
+                  >
+                    {lang === "vi" ? p.nameVi : p.nameEn}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Về BKCT & Tin tức */}
+          {/* Về BKCT và Tin tức */}
           <div className="space-y-3">
             <div className="font-mono text-xs font-bold uppercase tracking-[1px] text-white">
-              {lang === "vi" ? "Về BKCT & Tin tức" : "About & News"}
+              {lang === "vi" ? "Về BKCT và Tin tức" : "About and News"}
             </div>
             <ul className="space-y-2.5 text-slate-300">
               <li>
-                <a href="#about" onClick={() => onSelectAboutTab("profile")} className="hover:text-[#38BDF8] transition-colors">
+                <Link href="/ve-bkct/company-profile" className="hover:text-[#38BDF8] transition-colors">
                   Company Profile
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about" onClick={() => onSelectAboutTab("factory")} className="hover:text-[#38BDF8] transition-colors">
+                <Link href="/ve-bkct/factory" className="hover:text-[#38BDF8] transition-colors">
                   Factory
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about" onClick={() => onSelectAboutTab("certificate")} className="hover:text-[#38BDF8] transition-colors">
+                <Link href="/ve-bkct/certificate" className="hover:text-[#38BDF8] transition-colors">
                   Certificate
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#news" className="hover:text-[#38BDF8] transition-colors">
-                  {lang === "vi" ? "Tin tức & Giải pháp" : "Newsroom"}
-                </a>
+                <Link href="/tin-tuc" className="hover:text-[#38BDF8] transition-colors">
+                  {lang === "vi" ? "Tin tức và Giải pháp" : "Newsroom"}
+                </Link>
               </li>
             </ul>
           </div>
@@ -115,7 +99,12 @@ export default function Footer({
               </div>
               <div className="text-slate-300 font-tabular">
                 Zalo / WhatsApp:{" "}
-                <a href="https://zalo.me/0963387126" target="_blank" rel="noopener noreferrer" className="text-white font-semibold hover:text-[#38BDF8]">
+                <a
+                  href="https://zalo.me/0963387126"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white font-semibold hover:text-[#38BDF8]"
+                >
                   0963 387 126
                 </a>
               </div>

@@ -9,6 +9,7 @@ Bạn chỉ cần viết bài viết (file `.md` hoặc `.txt`, hoặc copy file
 - `content/san-pham/thiet-bi-chup-anh-buc-xa/` — Bài viết cho **Sản phẩm → Thiết bị chụp ảnh bức xạ**
 - `content/san-pham/dau-do-buc-xa/` — Bài viết cho **Sản phẩm → Đầu dò bức xạ**
 - `content/san-pham/thiet-bi-do-luong-dieu-khien-buc-xa/` — Bài viết cho **Sản phẩm → Thiết bị đo lường điều khiển bức xạ trong công nghiệp**
+- `content/san-pham/thiet-bi-dao-tao-va-nghien-cuu/` — Bài viết cho **Sản phẩm → Thiết bị đào tạo và nghiên cứu**
 - `content/tin-tuc/` — Các bài viết trong mục **Tin tức** (công nghệ, sản phẩm, giải pháp tiên tiến)
 - `content/ve-bkct/company-profile/` — Tài liệu / bài viết bổ sung cho **Về BKCT → Company Profile**
 - `content/ve-bkct/factory/` — Bài viết / hình ảnh cơ sở sản xuất cho **Về BKCT → Factory**

@@ -1,6 +1,6 @@
 ---
-title: Soi chiếu Tia X Năng lượng Kép trong Kiểm soát Chất lượng Thực phẩm & Nông sản
-titleEn: Dual-Energy X-Ray Radiography for Food & Agricultural Quality Assurance
+title: Soi chiếu Tia X Năng lượng Kép trong Kiểm soát Chất lượng Thực phẩm và Nông sản
+titleEn: Dual-Energy X-Ray Radiography for Food and Agricultural Quality Assurance
 tag: Giải pháp Công nghiệp
 tagEn: Industrial Solution
 date: 2026-11-12

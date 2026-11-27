@@ -216,7 +216,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
               </g>
             </svg>
             <div className="absolute top-3 right-3 text-xs font-mono text-amber-300 bg-[#0A2540]/85 px-2.5 py-1 border border-amber-400/30">
-              3D CT SLICE &amp; AI DEFECT MAP
+              {lang === "vi" ? "LÁT CẮT 3D CT VÀ BẢN ĐỒ KHUYẾT TẬT AI" : "3D CT SLICE AND AI DEFECT MAP"}
             </div>
           </div>
         )}
@@ -257,7 +257,7 @@ export default function XRayInspector({ lang }: XRayInspectorProps) {
                 : "bg-white border-slate-200 text-[#333333] hover:border-[#0A2540]"
             }`}
           >
-            {lang === "vi" ? "3. Lát cắt CT & AI" : "3. CT & AI"}
+            {lang === "vi" ? "3. Lát cắt CT và AI" : "3. CT and AI"}
           </button>
         </div>
 

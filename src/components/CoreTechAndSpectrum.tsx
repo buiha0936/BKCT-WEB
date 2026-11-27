@@ -35,22 +35,22 @@ export default function CoreTechAndSpectrum({ lang }: CoreTechAndSpectrumProps) 
     },
     {
       num: "02",
-      titleVi: "Điện tử Hạt nhân FPGA & MCA 16K",
+      titleVi: "Điện tử Hạt nhân FPGA và MCA 16K",
       titleEn: "High-Speed FPGA Nuclear Electronics",
       descVi: "Thiết kế mạch thu nhận xung số hóa tốc độ cao, lọc hình thang thời gian thực và phân tích phổ 16,384 kênh.",
       descEn: "Custom fast-digitizer circuitry with real-time trapezoidal shaping and 16,384-channel MCA.",
     },
     {
       num: "03",
-      titleVi: "Tái tạo 3D & Học sâu Vật lý",
-      titleEn: "3D Reconstruction & Physics-Informed AI",
+      titleVi: "Tái tạo 3D và Học sâu Vật lý",
+      titleEn: "3D Reconstruction and Physics-Informed AI",
       descVi: "Kết hợp thuật toán tái tạo CT chùm tia nón với mạng nơ-ron vật lý để giảm liều chiếu và khử nhiễu kim loại.",
       descEn: "Combining cone-beam CT algorithms with physics-informed neural networks to cut dose and artifacts.",
     },
     {
       num: "04",
-      titleVi: "Cơ điện tử Chính xác & An toàn Bức xạ",
-      titleEn: "Precision Mechatronics & Safety Mesh",
+      titleVi: "Cơ điện tử Chính xác và An toàn Bức xạ",
+      titleEn: "Precision Mechatronics and Safety Mesh",
       descVi: "Hệ thống bàn xoay đa trục độ lệch tâm dưới micromet và mạng giám sát suất liều LoRaWAN 24/7.",
       descEn: "Sub-micron rotary stages integrated with 24/7 wireless LoRaWAN radiation dose monitoring.",
     },
@@ -178,12 +178,12 @@ export default function CoreTechAndSpectrum({ lang }: CoreTechAndSpectrumProps) 
         {/* Section Heading */}
         <div className="max-w-3xl mb-12 space-y-2.5">
           <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
-            {lang === "vi" ? "Công nghệ Lõi & Quang phổ" : "Core Technology & Spectroscopy"}
+            {lang === "vi" ? "Công nghệ Lõi và Quang phổ" : "Core Technology and Spectroscopy"}
           </div>
           <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
             {lang === "vi"
-              ? "Tự chủ Chuỗi Vật lý Bức xạ & Phân tích Phổ MCA"
-              : "Radiation Physics Sovereignty & MCA Spectroscopy"}
+              ? "Tự chủ Chuỗi Vật lý Bức xạ và Phân tích Phổ MCA"
+              : "Radiation Physics Sovereignty and MCA Spectroscopy"}
           </h2>
         </div>
 

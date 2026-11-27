@@ -2,22 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useLang } from "./LangProvider";
+import { PRODUCT_LINES } from "@/data/products";
 
-export type AboutTabId = "profile" | "factory" | "certificate";
-
-interface NavbarProps {
-  lang: "vi" | "en";
-  setLang: (lang: "vi" | "en") => void;
-  onSelectProduct: (idx: number) => void;
-  onSelectAboutTab: (tab: AboutTabId) => void;
-}
-
-export default function Navbar({
-  lang,
-  setLang,
-  onSelectProduct,
-  onSelectAboutTab,
-}: NavbarProps) {
+export default function Navbar() {
+  const { lang, setLang } = useLang();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<"products" | "about" | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -28,43 +18,13 @@ export default function Navbar({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const productItems = [
-    {
-      idx: 0,
-      vi: "Thiết bị chụp hình cắt lớp CT",
-      en: "CT Tomography Systems",
-    },
-    {
-      idx: 1,
-      vi: "Thiết bị chụp ảnh bức xạ",
-      en: "Radiation Imaging Systems",
-    },
-    {
-      idx: 2,
-      vi: "Đầu dò bức xạ",
-      en: "Radiation Detectors",
-    },
-    {
-      idx: 3,
-      vi: "Thiết bị đo lường điều khiển bức xạ trong công nghiệp",
-      en: "Industrial Radiation Measurement & Control",
-    },
+  const aboutItems = [
+    { href: "/ve-bkct/company-profile", label: "Company Profile" },
+    { href: "/ve-bkct/factory", label: "Factory" },
+    { href: "/ve-bkct/certificate", label: "Certificate" },
   ];
 
-  const aboutItems: { id: AboutTabId; vi: string; en: string }[] = [
-    { id: "profile", vi: "Company Profile", en: "Company Profile" },
-    { id: "factory", vi: "Factory", en: "Factory" },
-    { id: "certificate", vi: "Certificate", en: "Certificate" },
-  ];
-
-  const handleProductClick = (idx: number) => {
-    onSelectProduct(idx);
-    setOpenDropdown(null);
-    setMobileMenuOpen(false);
-  };
-
-  const handleAboutClick = (tab: AboutTabId) => {
-    onSelectAboutTab(tab);
+  const closeAll = () => {
     setOpenDropdown(null);
     setMobileMenuOpen(false);
   };
@@ -80,8 +40,9 @@ export default function Navbar({
       <div className="container-fluid h-20 sm:h-24 flex items-center justify-between gap-4">
         {/* Left: Official BKCT Logo & Bilingual Slogan */}
         <div className="flex items-center gap-3.5 min-w-0">
-          <a
-            href="#home"
+          <Link
+            href="/"
+            onClick={closeAll}
             className="flex items-center shrink-0"
             aria-label="BKCT Home"
           >
@@ -93,7 +54,7 @@ export default function Navbar({
               priority
               className="h-9 sm:h-11 w-auto object-contain"
             />
-          </a>
+          </Link>
 
           <div className="hidden 2xl:flex flex-col border-l border-slate-200 pl-4 py-0.5 min-w-0">
             <span className="text-sm font-bold text-[#0A2540] tracking-tight leading-tight whitespace-nowrap">
@@ -105,92 +66,97 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* Center: Desktop Navigation — 5 Tabs: Home, Sản phẩm, Tin tức, Về BKCT, Contact */}
+        {/* Center: Desktop Navigation — 5 Dedicated Route Tabs */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-          <a
-            href="#home"
+          <Link
+            href="/"
+            onClick={closeAll}
             className="px-3.5 py-2 text-sm xl:text-[15px] font-semibold uppercase tracking-[0.6px] text-[#333333] hover:text-[#008DEB] transition-colors whitespace-nowrap"
           >
             Home
-          </a>
+          </Link>
 
-          {/* Sản phẩm Dropdown */}
+          {/* Sản phẩm Dropdown -> Dedicated Product Pages */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown("products")}
             onMouseLeave={() => setOpenDropdown(null)}
           >
-            <a
-              href="#products"
+            <Link
+              href="/san-pham"
+              onClick={closeAll}
               className="inline-flex items-center gap-1 px-3.5 py-2 text-sm xl:text-[15px] font-semibold uppercase tracking-[0.6px] text-[#333333] hover:text-[#008DEB] transition-colors whitespace-nowrap"
             >
               <span>{lang === "vi" ? "Sản phẩm" : "Products"}</span>
               <span className="text-xs">▾</span>
-            </a>
+            </Link>
 
             {openDropdown === "products" && (
-              <div className="absolute left-0 top-full pt-1 w-[400px] z-50">
+              <div className="absolute left-0 top-full pt-1 w-[420px] z-50">
                 <div className="bg-white border border-slate-200 shadow-sm divide-y divide-slate-100">
-                  {productItems.map((item) => (
-                    <a
-                      key={item.idx}
-                      href="#products"
-                      onClick={() => handleProductClick(item.idx)}
+                  {PRODUCT_LINES.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={`/san-pham/${item.slug}`}
+                      onClick={closeAll}
                       className="block px-5 py-3.5 text-sm font-medium text-[#0A2540] hover:bg-[#F5F8FB] hover:text-[#008DEB] transition-colors"
                     >
-                      {lang === "vi" ? item.vi : item.en}
-                    </a>
+                      {lang === "vi" ? item.nameVi : item.nameEn}
+                    </Link>
                   ))}
                 </div>
               </div>
             )}
           </div>
 
-          <a
-            href="#news"
+          <Link
+            href="/tin-tuc"
+            onClick={closeAll}
             className="px-3.5 py-2 text-sm xl:text-[15px] font-semibold uppercase tracking-[0.6px] text-[#333333] hover:text-[#008DEB] transition-colors whitespace-nowrap"
           >
             {lang === "vi" ? "Tin tức" : "News"}
-          </a>
+          </Link>
 
-          {/* Về BKCT Dropdown */}
+          {/* Về BKCT Dropdown -> Dedicated About Pages */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown("about")}
             onMouseLeave={() => setOpenDropdown(null)}
           >
-            <a
-              href="#about"
+            <Link
+              href="/ve-bkct/company-profile"
+              onClick={closeAll}
               className="inline-flex items-center gap-1 px-3.5 py-2 text-sm xl:text-[15px] font-semibold uppercase tracking-[0.6px] text-[#333333] hover:text-[#008DEB] transition-colors whitespace-nowrap"
             >
               <span>{lang === "vi" ? "Về BKCT" : "About BKCT"}</span>
               <span className="text-xs">▾</span>
-            </a>
+            </Link>
 
             {openDropdown === "about" && (
               <div className="absolute left-0 top-full pt-1 w-64 z-50">
                 <div className="bg-white border border-slate-200 shadow-sm divide-y divide-slate-100">
                   {aboutItems.map((item) => (
-                    <a
-                      key={item.id}
-                      href="#about"
-                      onClick={() => handleAboutClick(item.id)}
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeAll}
                       className="block px-5 py-3.5 text-sm font-medium text-[#0A2540] hover:bg-[#F5F8FB] hover:text-[#008DEB] transition-colors"
                     >
-                      {lang === "vi" ? item.vi : item.en}
-                    </a>
+                      {item.label}
+                    </Link>
                   ))}
                 </div>
               </div>
             )}
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/lien-he"
+            onClick={closeAll}
             className="px-3.5 py-2 text-sm xl:text-[15px] font-semibold uppercase tracking-[0.6px] text-[#333333] hover:text-[#008DEB] transition-colors whitespace-nowrap"
           >
             Contact
-          </a>
+          </Link>
         </nav>
 
         {/* Right: Language Switcher & Contact Pill */}
@@ -206,12 +172,13 @@ export default function Navbar({
             <span className={lang === "en" ? "font-bold text-[#008DEB]" : "text-slate-400"}>EN</span>
           </button>
 
-          <a
-            href="#contact"
+          <Link
+            href="/lien-he"
+            onClick={closeAll}
             className="btn-press inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold uppercase tracking-[1.2px] rounded-full bg-[#008DEB] text-white hover:bg-[#0A2540] whitespace-nowrap"
           >
             {lang === "vi" ? "Liên hệ ngay" : "Contact Us"}
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Controls (< lg) */}
@@ -256,65 +223,73 @@ export default function Navbar({
           </div>
 
           <div className="flex flex-col space-y-2">
-            <a
-              href="#home"
-              onClick={() => setMobileMenuOpen(false)}
+            <Link
+              href="/"
+              onClick={closeAll}
               className="py-2 text-base font-bold uppercase text-[#0A2540] border-b border-slate-100"
             >
               Home
-            </a>
+            </Link>
 
             <div className="py-2 border-b border-slate-100 space-y-2">
-              <div className="text-base font-bold uppercase text-[#0A2540]">
+              <Link
+                href="/san-pham"
+                onClick={closeAll}
+                className="block text-base font-bold uppercase text-[#0A2540]"
+              >
                 {lang === "vi" ? "Sản phẩm" : "Products"}
-              </div>
+              </Link>
               <div className="pl-3 space-y-2">
-                {productItems.map((item) => (
-                  <a
-                    key={item.idx}
-                    href="#products"
-                    onClick={() => handleProductClick(item.idx)}
+                {PRODUCT_LINES.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/san-pham/${item.slug}`}
+                    onClick={closeAll}
                     className="block text-sm text-[#333333] hover:text-[#008DEB]"
                   >
-                    › {lang === "vi" ? item.vi : item.en}
-                  </a>
+                    › {lang === "vi" ? item.nameVi : item.nameEn}
+                  </Link>
                 ))}
               </div>
             </div>
 
-            <a
-              href="#news"
-              onClick={() => setMobileMenuOpen(false)}
+            <Link
+              href="/tin-tuc"
+              onClick={closeAll}
               className="py-2 text-base font-bold uppercase text-[#0A2540] border-b border-slate-100"
             >
               {lang === "vi" ? "Tin tức" : "News"}
-            </a>
+            </Link>
 
             <div className="py-2 border-b border-slate-100 space-y-2">
-              <div className="text-base font-bold uppercase text-[#0A2540]">
+              <Link
+                href="/ve-bkct/company-profile"
+                onClick={closeAll}
+                className="block text-base font-bold uppercase text-[#0A2540]"
+              >
                 {lang === "vi" ? "Về BKCT" : "About BKCT"}
-              </div>
+              </Link>
               <div className="pl-3 space-y-2">
                 {aboutItems.map((item) => (
-                  <a
-                    key={item.id}
-                    href="#about"
-                    onClick={() => handleAboutClick(item.id)}
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeAll}
                     className="block text-sm text-[#333333] hover:text-[#008DEB]"
                   >
-                    › {lang === "vi" ? item.vi : item.en}
-                  </a>
+                    › {item.label}
+                  </Link>
                 ))}
               </div>
             </div>
 
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
+            <Link
+              href="/lien-he"
+              onClick={closeAll}
               className="py-2 text-base font-bold uppercase text-[#008DEB]"
             >
               Contact
-            </a>
+            </Link>
           </div>
         </div>
       )}

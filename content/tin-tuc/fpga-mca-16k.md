@@ -1,6 +1,6 @@
 ---
-title: Nội địa hóa Mạch Điện tử Hạt nhân FPGA & Bộ Phân tích Phổ Đa kênh 16,384 Kênh
-titleEn: Sovereign Nuclear FPGA Electronics & 16,384-Channel MCA Spectrometer
+title: Nội địa hóa Mạch Điện tử Hạt nhân FPGA và Bộ Phân tích Phổ Đa kênh 16,384 Kênh
+titleEn: Sovereign Nuclear FPGA Electronics and 16,384-Channel MCA Spectrometer
 tag: Sản phẩm Mới
 tagEn: Product Release
 date: 2026-11-02

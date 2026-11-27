@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import XRayInspector from "./XRayInspector";
 
 interface HeroSectionProps {
@@ -18,9 +19,8 @@ export default function HeroSection({ lang }: HeroSectionProps) {
 
       <div className="container-fluid relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-center">
-          {/* Left Column: Clean Scientific Corporate Copy */}
+          {/* Left Column */}
           <div className="lg:col-span-6 space-y-7">
-            {/* Bilingual Slogan Block */}
             <div className="inline-block border-l-4 border-[#008DEB] pl-4 py-1">
               <div className="text-sm sm:text-base font-bold text-[#0A2540] tracking-tight">
                 Tinh hoa Vật lý — Trí tuệ Việt Nam
@@ -30,38 +30,36 @@ export default function HeroSection({ lang }: HeroSectionProps) {
               </div>
             </div>
 
-            {/* Crisp H1 Headline (+50% scale) */}
             <h1 className="text-4xl sm:text-5xl xl:text-[58px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.1]">
               {lang === "vi"
-                ? "Hệ thống Chụp cắt lớp Tia X & Đo lường Bức xạ Tự chủ"
-                : "Sovereign X-Ray Tomography & Precision Radiation Systems"}
+                ? "Hệ thống Chụp cắt lớp Tia X và Đo lường Bức xạ Tự chủ"
+                : "Sovereign X-Ray Tomography and Precision Radiation Systems"}
             </h1>
 
-            {/* Concise Technical Value Proposition */}
             <p className="text-base sm:text-lg xl:text-xl text-[#333333] leading-relaxed max-w-2xl">
               {lang === "vi"
                 ? "BKCT làm chủ toàn diện chuỗi vật lý bức xạ: từ mô phỏng tương tác photon – vật chất, thiết kế điện tử hạt nhân FPGA tốc độ cao đến thuật toán tái tạo ảnh 3D kết hợp Học sâu Vật lý."
                 : "BKCT masters the entire radiation physics chain—from photon-matter simulation and high-speed nuclear FPGA electronics to 3D reconstruction powered by Physics-Informed Deep Learning."}
             </p>
 
-            {/* Pill CTA Buttons */}
+            {/* Pill CTA Buttons linking to dedicated pages */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
-              <a
-                href="#products"
+              <Link
+                href="/san-pham"
                 className="btn-press inline-flex items-center justify-center px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[1.2px] bg-[#008DEB] text-white hover:bg-[#0A2540]"
               >
                 {lang === "vi" ? "Khám phá Sản phẩm" : "Explore Systems"}
-              </a>
+              </Link>
 
-              <a
-                href="#contact"
+              <Link
+                href="/lien-he"
                 className="btn-press inline-flex items-center justify-center px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[1.2px] border-2 border-[#008DEB] text-[#008DEB] bg-white hover:bg-[#008DEB] hover:text-white"
               >
                 {lang === "vi" ? "Thử nghiệm Mẫu vật" : "Request Sample Scan"}
-              </a>
+              </Link>
             </div>
 
-            {/* 4 Key System Metrics - Clean Hairline Grid */}
+            {/* 4 Key System Metrics */}
             <div className="pt-7 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div>
                 <div className="font-mono text-2xl sm:text-3xl font-bold text-[#0A2540] font-tabular">
@@ -101,7 +99,7 @@ export default function HeroSection({ lang }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Clean Interactive X-Ray & CT Slice Inspector */}
+          {/* Right Column */}
           <div className="lg:col-span-6">
             <XRayInspector lang={lang} />
           </div>

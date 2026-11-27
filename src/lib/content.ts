@@ -24,6 +24,7 @@ export interface SiteContent {
     imaging: ContentArticle[];
     detector: ContentArticle[];
     industrial: ContentArticle[];
+    training: ContentArticle[];
   };
   about: {
     profile: ContentArticle[];
@@ -102,7 +103,7 @@ function extractFallbackTitleAndSummary(
   return { title, summary, cleanedBody: remaining || body };
 }
 
-function readFolderArticles(
+export function readFolderArticles(
   relativeFolder: string,
   defaultTagVi: string,
   defaultTagEn: string
@@ -186,6 +187,11 @@ export function loadAllSiteContent(): SiteContent {
         "san-pham/thiet-bi-do-luong-dieu-khien-buc-xa",
         "Đo lường công nghiệp",
         "Industrial Control"
+      ),
+      training: readFolderArticles(
+        "san-pham/thiet-bi-dao-tao-va-nghien-cuu",
+        "Đào tạo và Nghiên cứu",
+        "Training and Research"
       ),
     },
     about: {
