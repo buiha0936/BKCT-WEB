@@ -70,8 +70,59 @@ function renderMarkdownBlocks(markdown: string): React.ReactNode[] {
       return;
     }
 
-    // Bullet list
+    // Markdown Table (| col1 | col2 |)
     const lines = trimmed.split("\n");
+    if (
+      lines.length >= 2 &&
+      lines[0].trim().startsWith("|") &&
+      /^\|[\s\-:|]+\|$/.test(lines[1].trim())
+    ) {
+      const parseRow = (line: string) =>
+        line
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((c) => c.trim());
+
+      const headers = parseRow(lines[0]);
+      const rows = lines.slice(2).map(parseRow);
+
+      nodes.push(
+        <div key={idx} className="overflow-x-auto border border-slate-200 my-2">
+          <table className="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr className="bg-[#F5F8FB] border-b border-slate-200 text-[#0A2540]">
+                {headers.map((h, hIdx) => (
+                  <th key={hIdx} className="py-3 px-4 font-bold">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {rows.map((r, rIdx) => (
+                <tr key={rIdx} className="hover:bg-[#F5F8FB]/50">
+                  {r.map((cell, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className={`py-3 px-4 ${
+                        cIdx === 0 ? "font-semibold text-[#0A2540]" : "text-[#333333]"
+                      }`}
+                    >
+                      {renderInlineBold(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      return;
+    }
+
+    // Bullet list
     if (lines.every((l) => /^[-*]\s+/.test(l.trim()))) {
       nodes.push(
         <ul key={idx} className="space-y-2 pl-5 list-disc text-[#333333]">

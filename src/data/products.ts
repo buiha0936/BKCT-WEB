@@ -12,6 +12,7 @@ export interface ProductLine {
   contentKey: "ct" | "imaging" | "detector" | "industrial" | "training";
   nameVi: string;
   nameEn: string;
+  image?: string;
   summaryVi: string;
   summaryEn: string;
   overviewVi: string;
@@ -79,50 +80,59 @@ export const PRODUCT_LINES: ProductLine[] = [
     contentKey: "imaging",
     nameVi: "Thiết bị chụp ảnh bức xạ",
     nameEn: "Radiation Imaging Systems",
+    image: "/images/articles/xray-soi-chieu-main.png",
     summaryVi:
-      "Hệ thống chụp ảnh tia X công nghiệp In-line và kiểm tra không phá hủy tốc độ cao với cảm biến năng lượng kép.",
+      "Thiết bị soi chiếu tia X công nghiệp nội địa hóa tích hợp AI lần đầu tiên được sản xuất tại Việt Nam, kết cấu Inox SUS316 tốc độ tới 2 m/s.",
     summaryEn:
-      "High-speed industrial X-ray radiography and dual-energy non-destructive imaging systems.",
+      "Vietnam's first locally engineered and manufactured AI-integrated industrial X-ray inspection system, SUS316 stainless steel at up to 2 m/s.",
     overviewVi:
-      "Giải pháp soi chiếu tia X thời gian thực trên dây chuyền công nghiệp, sử dụng mảng cảm biến tuyến tính năng lượng kép (Dual-Energy DEXA) để phân tách vật liệu theo mật độ và số hiệu nguyên tử hiệu dụng.",
+      "Hệ thống soi chiếu tia X công nghiệp đa năng tích hợp trí tuệ nhân tạo (AI) là thiết bị nội địa hóa lần đầu tiên được nghiên cứu, thiết kế và sản xuất hoàn toàn tại Việt Nam. Sử dụng tia X năng lượng tối ưu kết hợp AI, máy nhìn xuyên thấu dị vật và khuyết tật bên trong sản phẩm mà không cần cắt mở bao bì.",
     overviewEn:
-      "Real-time industrial X-ray inspection systems utilizing Dual-Energy (DEXA) linear detector arrays to separate materials by density and effective atomic number.",
+      "Our multi-purpose AI-integrated industrial X-ray system is the first locally researched, designed, and manufactured solution in Vietnam. Combining optimized X-ray energy with AI, it detects hidden contaminants and structural defects without opening packaging.",
     applicationsVi:
-      "Kiểm định 100% thủy hải sản xuất khẩu, phát hiện dị vật nông sản đóng gói, phân loại than đá và quặng.",
+      "Giày da và may mặc (kim gãy, đinh ghim), nông sản và trái cây (sỏi đá, sâu rỗng), thủy hải sản (xương cá, mảnh vỏ) và thực phẩm đóng gói qua màng nhôm.",
     applicationsEn:
-      "Seafood export contaminant screening, packaged agri-food QA, and coal and mineral grading.",
+      "Footwear and apparel (broken needles, nails), agriculture (stones, hollow cores), seafood (fish bones, shell fragments), and foil-packaged foods.",
     specs: [
       {
-        featureVi: "Tốc độ băng tải",
-        featureEn: "Belt Speed",
-        specVi: "Lên tới 90 m/phút",
-        specEn: "Up to 90 m/min",
-        benefitVi: "Đáp ứng dây chuyền sản xuất công suất lớn",
-        benefitEn: "Matches high-throughput factory lines",
+        featureVi: "Kích thước tổng thể",
+        featureEn: "Overall Dimensions",
+        specVi: "2.000 × 800 × 1.680 mm",
+        specEn: "2,000 × 800 × 1,680 mm",
+        benefitVi: "Diện tích đặt máy gọn khoảng 1,6 m², tiết kiệm mặt bằng xưởng",
+        benefitEn: "Compact 1.6 m² footprint saves factory floor space",
       },
       {
-        featureVi: "Cảm biến tuyến tính",
-        featureEn: "Linear Array",
-        specVi: "Dual-Energy DEXA (Cao và Thấp)",
-        specEn: "Dual-Energy DEXA (High and Low)",
-        benefitVi: "Phân tách vật liệu theo mật độ và số hiệu nguyên tử",
-        benefitEn: "Separates materials by density and atomic number",
+        featureVi: "Vùng băng tải PU",
+        featureEn: "Conveyor Belt Area",
+        specVi: "Dài 2.000 × Rộng 650 mm (Cao 760 mm)",
+        specEn: "2,000 × 650 mm (Height 760 mm)",
+        benefitVi: "Khổ rộng đáp ứng từ hộp giày, túi lớn đến nguyên liệu rời",
+        benefitEn: "Fits shoe boxes, large pouches, and bulk raw produce",
       },
       {
-        featureVi: "Độ nhạy dị vật",
-        featureEn: "Sensitivity",
-        specVi: "Kim loại Ø 0.2 mm, Thủy tinh Ø 0.8 mm",
-        specEn: "Metal Ø 0.2 mm, Glass Ø 0.8 mm",
-        benefitVi: "Phát hiện chính xác mảnh xương, đá, kim loại",
-        benefitEn: "Detects fine metal, glass, and bone fragments",
+        featureVi: "Động cơ và Tốc độ",
+        featureEn: "Drive and Speed",
+        specVi: "Servo 750 W – Tối đa 2 m/s",
+        specEn: "750 W Servo – Up to 2 m/s",
+        benefitVi: "Chạy êm, kiểm tra 100 phần trăm sản phẩm trên chuyền liên tục",
+        benefitEn: "Smooth operation for 100 percent continuous in-line QC",
       },
       {
-        featureVi: "Vỏ thiết bị",
-        featureEn: "Enclosure",
-        specVi: "Thép không gỉ Inox 316 kháng ẩm",
-        specEn: "Washdown 316 Stainless Steel",
-        benefitVi: "Phù hợp môi trường chế biến thủy hải sản",
-        benefitEn: "Built for washdown food processing plants",
+        featureVi: "Vật liệu và An toàn",
+        featureEn: "Chassis and Safety",
+        specVi: "Inox SUS316, Bọc chì T4, Rèm chì",
+        specEn: "SUS316 Steel, T4 Lead, Safety Curtains",
+        benefitVi: "Chống ăn mòn ẩm mặn và tự ngắt nguồn phát khi mở nắp",
+        benefitEn: "Corrosion-resistant with interlocked X-ray shutoff",
+      },
+      {
+        featureVi: "Cơ cấu loại bỏ",
+        featureEn: "Rejection System",
+        specVi: "Tùy chọn tới 64 vòi khí nén",
+        specEn: "Up to 64 pneumatic air-jet nozzles",
+        benefitVi: "Loại bỏ chính xác hàng lỗi hoặc phân loại đa phẩm cấp",
+        benefitEn: "Accurate defect rejection and multi-grade sorting",
       },
     ],
   },

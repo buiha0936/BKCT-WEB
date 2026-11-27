@@ -159,9 +159,26 @@ export default function ProductDetailClient({
 
           <div className="lg:col-span-5 border border-slate-200 bg-[#F5F8FB] p-6 space-y-3">
             <div className="font-mono text-xs uppercase tracking-wider text-[#5A6A7E]">
-              {lang === "vi" ? "Sơ đồ nguyên lý cấu trúc" : "System Architecture"}
+              {product.image
+                ? lang === "vi"
+                  ? "Hình ảnh Thiết bị Thực tế"
+                  : "Equipment Photograph"
+                : lang === "vi"
+                  ? "Sơ đồ nguyên lý cấu trúc"
+                  : "System Architecture"}
             </div>
-            <ProductSchematic slug={product.slug} />
+            {product.image ? (
+              <div className="bg-white border border-slate-200 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={product.image}
+                  alt={lang === "vi" ? product.nameVi : product.nameEn}
+                  className="w-full h-auto max-h-[340px] object-cover"
+                />
+              </div>
+            ) : (
+              <ProductSchematic slug={product.slug} />
+            )}
           </div>
         </div>
 

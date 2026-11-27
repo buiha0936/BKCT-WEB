@@ -41,7 +41,17 @@ export default function ProductGrid({ lang }: ProductGridProps) {
               href={`/san-pham/${p.slug}`}
               className="group p-7 bg-white border border-slate-200 hover:border-[#008DEB] hover:bg-[#F5F8FB]/50 transition-colors flex flex-col justify-between gap-6"
             >
-              <div className="space-y-3">
+              <div className="space-y-4">
+                {p.image && (
+                  <div className="border border-slate-200 bg-[#F5F8FB] overflow-hidden aspect-16/9">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.image}
+                      alt={lang === "vi" ? p.nameVi : p.nameEn}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                    />
+                  </div>
+                )}
                 <h3 className="text-xl sm:text-2xl font-bold text-[#0A2540] group-hover:text-[#008DEB] transition-colors leading-snug font-[family-name:var(--font-space-grotesk)]">
                   {lang === "vi" ? p.nameVi : p.nameEn}
                 </h3>
