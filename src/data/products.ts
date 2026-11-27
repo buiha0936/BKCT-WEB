@@ -13,10 +13,13 @@ export interface ProductLine {
   nameVi: string;
   nameEn: string;
   image?: string;
+  images?: string[];
   summaryVi: string;
   summaryEn: string;
   overviewVi: string;
   overviewEn: string;
+  highlightsVi: string[];
+  highlightsEn: string[];
   applicationsVi: string;
   applicationsEn: string;
   specs: ProductSpecRow[];
@@ -36,6 +39,16 @@ export const PRODUCT_LINES: ProductLine[] = [
       "Dòng thiết bị chụp cắt lớp điện toán chùm tia hình nón (CBCT) và Micro-CT do đội ngũ BKCT nghiên cứu, thiết kế và chế tạo hoàn toàn tại Việt Nam. Hệ thống kết hợp nguồn phát tia X vi tiêu điểm, bàn xoay chính xác đa trục và thuật toán tái tạo ảnh 3D kết hợp Học sâu Vật lý.",
     overviewEn:
       "Cone-Beam Computed Tomography (CBCT) and Micro-CT systems fully researched, designed, and manufactured by BKCT. Combining microfocus X-ray sources, precision multi-axis stages, and Physics-Informed Deep Learning 3D reconstruction.",
+    highlightsVi: [
+      "Tái tạo ảnh cắt lớp 3D độ phân giải dưới micromet không cần phá hủy mẫu.",
+      "Thuật toán Học sâu Vật lý giảm số góc chiếu và giảm liều bức xạ.",
+      "Xuất trực tiếp dữ liệu DICOM, STL và RAW phục vụ mô phỏng Digital Twin.",
+    ],
+    highlightsEn: [
+      "Non-destructive sub-micron 3D tomographic reconstruction.",
+      "Physics-Informed Deep Learning reduces projection count and dose.",
+      "Direct DICOM, STL, and RAW export for Digital Twin simulation.",
+    ],
     applicationsVi:
       "Kiểm tra mối hàn BGA bán dẫn, phân tích mẫu vật sinh học, lõi khoan địa chất và vật liệu pin.",
     applicationsEn:
@@ -81,6 +94,11 @@ export const PRODUCT_LINES: ProductLine[] = [
     nameVi: "Thiết bị chụp ảnh bức xạ",
     nameEn: "Radiation Imaging Systems",
     image: "/images/articles/xray-soi-chieu-main.png",
+    images: [
+      "/images/articles/xray-soi-chieu-main.png",
+      "/images/articles/xray-soi-chieu-quy-trinh.png",
+      "/images/articles/xray-soi-chieu-kich-thuoc.png",
+    ],
     summaryVi:
       "Thiết bị soi chiếu tia X công nghiệp nội địa hóa tích hợp AI lần đầu tiên được sản xuất tại Việt Nam, kết cấu Inox SUS316 tốc độ tới 2 m/s.",
     summaryEn:
@@ -89,6 +107,18 @@ export const PRODUCT_LINES: ProductLine[] = [
       "Hệ thống soi chiếu tia X công nghiệp đa năng tích hợp trí tuệ nhân tạo (AI) là thiết bị nội địa hóa lần đầu tiên được nghiên cứu, thiết kế và sản xuất hoàn toàn tại Việt Nam. Sử dụng tia X năng lượng tối ưu kết hợp AI, máy nhìn xuyên thấu dị vật và khuyết tật bên trong sản phẩm mà không cần cắt mở bao bì.",
     overviewEn:
       "Our multi-purpose AI-integrated industrial X-ray system is the first locally researched, designed, and manufactured solution in Vietnam. Combining optimized X-ray energy with AI, it detects hidden contaminants and structural defects without opening packaging.",
+    highlightsVi: [
+      "Thiết bị nội địa hóa tích hợp AI lần đầu tiên được sản xuất tại Việt Nam bởi kỹ sư BKCT.",
+      "Kết cấu Inox SUS316 chống ăn mòn ẩm mặn, dễ dàng tích hợp vào dây chuyền QC nhà máy.",
+      "Buồng chiếu bọc chì T4 kèm rèm chì và khóa liên động tự ngắt nguồn phát khi mở nắp.",
+      "Ứng dụng đa ngành: Giày da và may mặc, Nông sản và trái cây, Thủy hải sản, Thực phẩm đóng gói.",
+    ],
+    highlightsEn: [
+      "Vietnam's first locally engineered and manufactured AI-integrated X-ray inspection system.",
+      "Corrosion-resistant SUS316 stainless steel chassis built for harsh factory lines.",
+      "T4 lead-shielded chamber with safety curtains and interlocked X-ray shutoff.",
+      "Multi-industry versatility: Footwear, Agriculture, Seafood, and Packaged Foods.",
+    ],
     applicationsVi:
       "Giày da và may mặc (kim gãy, đinh ghim), nông sản và trái cây (sỏi đá, sâu rỗng), thủy hải sản (xương cá, mảnh vỏ) và thực phẩm đóng gói qua màng nhôm.",
     applicationsEn:
@@ -149,6 +179,16 @@ export const PRODUCT_LINES: ProductLine[] = [
       "BKCT tự chủ chế tạo và ghép nối quang học các loại đầu dò bức xạ nhấp nháy, đầu dò khí và mạch điện tử hạt nhân tốc độ cao, phục vụ đo phổ Gamma, X-Ray và đếm xung chính xác.",
     overviewEn:
       "BKCT manufactures and optically couples scintillation detectors, gas-filled probes, and high-speed nuclear electronics for gamma and X-ray spectroscopy.",
+    highlightsVi: [
+      "Chế tạo đầu dò nhấp nháy NaI(Tl), CsI(Tl) ghép nối SiPM, PMT và ống đếm GM.",
+      "Tích hợp mạch xử lý xung số FPGA tốc độ cao và phân tích phổ 16,384 kênh.",
+      "Bộ đo thời gian số hóa TDC độ phân giải picosecond phục vụ đo trùng phùng.",
+    ],
+    highlightsEn: [
+      "NaI(Tl), CsI(Tl) scintillation detectors coupled with SiPM, PMT, and GM tubes.",
+      "High-speed FPGA digital pulse processing and 16,384-channel MCA analyzer.",
+      "Picosecond Time-to-Digital Converter (TDC) for coincidence measurements.",
+    ],
     applicationsVi:
       "Đo phổ Gamma phòng thí nghiệm, định lượng đồng vị y học hạt nhân, trạm kiểm tra an ninh nguồn phóng xạ.",
     applicationsEn:
@@ -201,6 +241,16 @@ export const PRODUCT_LINES: ProductLine[] = [
       "Hệ thống đo lường bức xạ công nghiệp tích hợp chuẩn truyền thông SCADA, PLC, RS485 và mạng không dây LoRaWAN tầm xa, giám sát liên tục 24/7 cho nhà máy, bệnh viện và cơ sở chiếu xạ.",
     overviewEn:
       "Industrial radiation gauging and safety monitoring integrated with SCADA, PLC, RS485, and long-range LoRaWAN wireless mesh for continuous 24/7 operation.",
+    highlightsVi: [
+      "Giám sát suất liều bức xạ liên tục 24/7 trong dải 0.01 µSv/h đến 10 Sv/h.",
+      "Kết nối không dây LoRaWAN tầm xa hoặc RS485 Modbus vào hệ thống SCADA và PLC.",
+      "Cảnh báo âm thanh, ánh sáng tại chỗ và thông báo từ xa tức thời khi vượt ngưỡng.",
+    ],
+    highlightsEn: [
+      "Continuous 24/7 dose rate monitoring from 0.01 µSv/h to 10 Sv/h.",
+      "Long-range LoRaWAN wireless or RS485 Modbus integration with SCADA and PLC.",
+      "Immediate local audio-visual beacon and remote threshold alerting.",
+    ],
     applicationsVi:
       "Khoa Y học hạt nhân và Xạ trị bệnh viện, nhà máy công nghiệp nặng, cơ sở chiếu xạ và quan trắc môi trường.",
     applicationsEn:
@@ -253,6 +303,16 @@ export const PRODUCT_LINES: ProductLine[] = [
       "Hệ thống thiết bị thực hành và nghiên cứu chuyên sâu được thiết kế mô-đun hóa, giúp sinh viên, học viên cao học và nghiên cứu viên trực tiếp thao tác với nguồn phát tia X an toàn, đầu dò nhấp nháy, bộ phân tích phổ đa kênh MCA và thuật toán tái tạo ảnh CT.",
     overviewEn:
       "Modular laboratory benches engineered for universities and research institutes, enabling hands-on experiments with shielded X-ray optics, scintillation detectors, 16K MCA spectroscopy, and CT reconstruction algorithms.",
+    highlightsVi: [
+      "Thiết kế mô-đun mở giúp sinh viên và giảng viên lắp ghép đa dạng bài thực hành.",
+      "Buồng chì liên động khóa an toàn tuyệt đối cho môi trường đào tạo đại học.",
+      "Xuất dữ liệu thô CSV và RAW phục vụ nghiên cứu thuật toán AI và xử lý tín hiệu.",
+    ],
+    highlightsEn: [
+      "Modular architecture supporting diverse university physics and engineering labs.",
+      "Interlocked lead-shielded chamber ensuring safe classroom operation.",
+      "Open CSV and RAW data export for AI reconstruction and DSP research.",
+    ],
     applicationsVi:
       "Phòng thí nghiệm Vật lý hạt nhân, Kỹ thuật Y sinh, Khoa học Vật liệu tại các trường đại học và viện nghiên cứu.",
     applicationsEn:

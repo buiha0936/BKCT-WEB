@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/LangProvider";
 import { PRODUCT_LINES, type ProductLine } from "@/data/products";
+import ProductCard, { ProductSchematic } from "@/components/ProductCard";
 import { FolderArticleList } from "@/components/FolderArticleList";
 import ArticleModal from "@/components/ArticleModal";
 import type { ContentArticle } from "@/lib/content";
@@ -13,228 +14,337 @@ interface ProductDetailClientProps {
   articles: ContentArticle[];
 }
 
-function ProductSchematic({ slug }: { slug: string }) {
-  if (slug === "thiet-bi-chup-hinh-cat-lop-ct") {
-    return (
-      <svg className="w-full h-44" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="45" width="52" height="50" fill="#0A2540" stroke="#008DEB" strokeWidth="1.2" />
-        <text x="46" y="68" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">X-TUBE</text>
-        <text x="46" y="80" fill="#38BDF8" fontSize="7" fontFamily="monospace" textAnchor="middle">&lt;1µm</text>
-        <polygon points="72,70 160,35 160,105" fill="rgba(0, 141, 235, 0.08)" stroke="#008DEB" strokeWidth="0.8" strokeDasharray="3 2" />
-        <polygon points="160,35 268,15 268,125 160,105" fill="rgba(0, 141, 235, 0.04)" stroke="#008DEB" strokeWidth="0.8" strokeDasharray="3 2" />
-        <ellipse cx="160" cy="70" rx="14" ry="24" fill="#F5F8FB" stroke="#D97706" strokeWidth="1.4" />
-        <circle cx="160" cy="70" r="4.5" fill="#D97706" />
-        <text x="160" y="114" fill="#D97706" fontSize="8" fontFamily="monospace" textAnchor="middle">STAGE θ</text>
-        <rect x="268" y="15" width="20" height="110" fill="#0A2540" stroke="#008DEB" strokeWidth="1.2" />
-        <text x="278" y="135" fill="#5A6A7E" fontSize="8" fontFamily="monospace" textAnchor="middle">CMOS FPD</text>
-        <path d="M 292 70 H 318" stroke="#008DEB" strokeWidth="1.4" />
-        <rect x="318" y="54" width="32" height="32" fill="#F5F8FB" stroke="#0A2540" strokeWidth="1.2" />
-        <text x="334" y="73" fill="#0A2540" fontSize="7.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">3D AI</text>
-      </svg>
-    );
-  }
-  if (slug === "thiet-bi-chup-anh-buc-xa") {
-    return (
-      <svg className="w-full h-44" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="75" width="320" height="10" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1" />
-        <circle cx="32" cy="80" r="3.5" fill="#5A6A7E" />
-        <circle cx="328" cy="80" r="3.5" fill="#5A6A7E" />
-        <rect x="65" y="55" width="32" height="20" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1" />
-        <rect x="160" y="55" width="32" height="20" fill="#FFFFFF" stroke="#008DEB" strokeWidth="1.4" />
-        <circle cx="176" cy="65" r="2.5" fill="#D97706" />
-        <rect x="156" y="16" width="40" height="24" fill="#0A2540" stroke="#008DEB" strokeWidth="1.2" />
-        <text x="176" y="31" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle">FAN-BEAM</text>
-        <polygon points="176,40 146,85 206,85" fill="rgba(0, 141, 235, 0.1)" stroke="#008DEB" strokeWidth="0.8" strokeDasharray="2 2" />
-        <rect x="140" y="95" width="72" height="16" fill="#0A2540" stroke="#D97706" strokeWidth="1.2" />
-        <text x="176" y="106" fill="#FBBF24" fontSize="7.5" fontFamily="monospace" textAnchor="middle">DUAL-ENERGY</text>
-        <path d="M 270 46 V 72" stroke="#D97706" strokeWidth="1.6" strokeDasharray="3 2" />
-        <rect x="255" y="24" width="32" height="20" fill="#FEF3C7" stroke="#D97706" strokeWidth="1" />
-        <text x="271" y="37" fill="#92400E" fontSize="7" fontFamily="monospace" textAnchor="middle" fontWeight="bold">REJECT</text>
-      </svg>
-    );
-  }
-  if (slug === "dau-do-buc-xa") {
-    return (
-      <svg className="w-full h-44" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 15 70 Q 30 60 45 70 T 75 70" stroke="#D97706" strokeWidth="1.5" />
-        <text x="45" y="55" fill="#D97706" fontSize="8" fontFamily="monospace" textAnchor="middle">γ / X-Ray</text>
-        <rect x="75" y="45" width="54" height="50" fill="#F5F8FB" stroke="#008DEB" strokeWidth="1.2" />
-        <text x="102" y="68" fill="#0A2540" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">NaI(Tl)</text>
-        <text x="102" y="80" fill="#5A6A7E" fontSize="7" fontFamily="monospace" textAnchor="middle">Scintillator</text>
-        <rect x="135" y="45" width="52" height="50" fill="#0A2540" stroke="#D97706" strokeWidth="1.2" />
-        <text x="161" y="68" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">SiPM/PMT</text>
-        <text x="161" y="80" fill="#FBBF24" fontSize="7" fontFamily="monospace" textAnchor="middle">Sensor</text>
-        <path d="M 187 70 H 212" stroke="#5A6A7E" strokeWidth="1.2" />
-        <rect x="212" y="48" width="46" height="44" fill="#F5F8FB" stroke="#008DEB" strokeWidth="1.2" />
-        <text x="235" y="68" fill="#008DEB" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">ADC</text>
-        <text x="235" y="79" fill="#5A6A7E" fontSize="7" fontFamily="monospace" textAnchor="middle">100 MSPS</text>
-        <path d="M 258 70 H 282" stroke="#008DEB" strokeWidth="1.2" />
-        <rect x="282" y="42" width="64" height="56" fill="#0A2540" stroke="#008DEB" strokeWidth="1.2" />
-        <text x="314" y="65" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">FPGA DPP</text>
-        <text x="314" y="77" fill="#38BDF8" fontSize="7" fontFamily="monospace" textAnchor="middle">16,384 CH</text>
-      </svg>
-    );
-  }
-  return (
-    <svg className="w-full h-44" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="24" y="30" width="60" height="36" fill="#F5F8FB" stroke="#008DEB" strokeWidth="1.2" />
-      <text x="54" y="46" fill="#0A2540" fontSize="7.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">NODE 01</text>
-      <text x="54" y="57" fill="#008DEB" fontSize="7" fontFamily="monospace" textAnchor="middle">0.12 µSv/h</text>
-      <rect x="24" y="82" width="60" height="36" fill="#F5F8FB" stroke="#008DEB" strokeWidth="1.2" />
-      <text x="54" y="98" fill="#0A2540" fontSize="7.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">NODE 02</text>
-      <text x="54" y="109" fill="#008DEB" fontSize="7" fontFamily="monospace" textAnchor="middle">0.15 µSv/h</text>
-      <path d="M 84 48 Q 112 52 142 70 M 84 100 Q 112 90 142 70" stroke="#008DEB" strokeWidth="1.2" strokeDasharray="3 2" />
-      <rect x="142" y="45" width="68" height="50" fill="#FFFFFF" stroke="#D97706" strokeWidth="1.4" />
-      <text x="176" y="67" fill="#D97706" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">GATEWAY</text>
-      <text x="176" y="79" fill="#5A6A7E" fontSize="7" fontFamily="monospace" textAnchor="middle">LoRaWAN / RS485</text>
-      <path d="M 210 70 H 246" stroke="#5A6A7E" strokeWidth="1.2" />
-      <rect x="246" y="36" width="96" height="68" fill="#0A2540" stroke="#008DEB" strokeWidth="1.2" />
-      <text x="294" y="62" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">SCADA / PLC</text>
-      <text x="294" y="76" fill="#38BDF8" fontSize="7" fontFamily="monospace" textAnchor="middle">24/7 CONTROL</text>
-    </svg>
-  );
-}
-
 export default function ProductDetailClient({
   product,
   articles,
 }: ProductDetailClientProps) {
   const { lang } = useLang();
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [openArticle, setOpenArticle] = useState<ContentArticle | null>(null);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const gallery =
+    product.images && product.images.length > 0
+      ? product.images
+      : product.image
+        ? [product.image]
+        : [];
+
+  const relatedProducts = PRODUCT_LINES.filter((p) => p.slug !== product.slug);
+  const title = lang === "vi" ? product.nameVi : product.nameEn;
+
+  const handleInquirySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormSubmitted(true);
+  };
 
   return (
-    <main className="flex-1 pt-28 pb-20 bg-white">
-      <div className="container-fluid space-y-10">
-        {/* Breadcrumb */}
-        <nav className="font-mono text-xs sm:text-sm text-[#5A6A7E] flex flex-wrap items-center gap-2">
-          <Link href="/" className="hover:text-[#008DEB]">Home</Link>
-          <span>/</span>
-          <Link href="/san-pham" className="hover:text-[#008DEB]">
-            {lang === "vi" ? "Sản phẩm" : "Products"}
-          </Link>
-          <span>/</span>
-          <span className="text-[#0A2540] font-semibold">
-            {lang === "vi" ? product.nameVi : product.nameEn}
-          </span>
-        </nav>
+    <main className="flex-1 pt-20 sm:pt-24 pb-16 bg-[#efefef]">
+      {/* Breadcrumb Strip */}
+      <div className="bg-white border-b border-slate-200">
+        <div className="container-fluid py-3">
+          <nav className="text-[14px] text-[#999999] flex flex-wrap items-center gap-2">
+            <Link href="/" className="text-[#a6a6a7] hover:text-[#008DEB]">
+              Home
+            </Link>
+            <span>&gt;</span>
+            <Link href="/san-pham" className="text-[#a6a6a7] hover:text-[#008DEB]">
+              {lang === "vi" ? "Sản phẩm" : "Products"}
+            </Link>
+            <span>&gt;</span>
+            <span className="text-[#333333] font-medium">{title}</span>
+          </nav>
+        </div>
+      </div>
 
-        {/* Product Line Quick Navigation Pills */}
-        <div className="flex flex-wrap gap-2 pb-6 border-b border-slate-200">
-          {PRODUCT_LINES.map((item) => {
-            const isActive = item.slug === product.slug;
-            return (
-              <Link
-                key={item.slug}
-                href={`/san-pham/${item.slug}`}
-                className={`btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-medium border ${
-                  isActive
-                    ? "bg-[#0A2540] text-white border-[#0A2540] font-semibold"
-                    : "bg-[#F5F8FB] text-[#333333] border-slate-200 hover:border-[#008DEB] hover:text-[#008DEB]"
-                }`}
-              >
-                {lang === "vi" ? item.nameVi : item.nameEn}
-              </Link>
-            );
-          })}
+      <div className="container-fluid pt-6 space-y-6">
+        {/* TOP WHITE CONTAINER: 2-Column Gallery + Product Info (hbfyhb.cn style) */}
+        <div className="bg-white p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: Main Image Box + Thumbnails (6 cols) */}
+            <div className="lg:col-span-6 space-y-4">
+              <div className="relative border border-slate-200 bg-white h-[300px] sm:h-[440px] flex items-center justify-center p-4 overflow-hidden">
+                {gallery.length > 0 ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={gallery[activeImageIdx] || gallery[0]}
+                    alt={`${title} - ${activeImageIdx + 1}`}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <ProductSchematic slug={product.slug} />
+                )}
+
+                {gallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImageIdx((prev) =>
+                          prev === 0 ? gallery.length - 1 : prev - 1
+                        )
+                      }
+                      aria-label="Previous image"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 border border-slate-200 text-[#333333] hover:border-[#008DEB] hover:text-[#008DEB] flex items-center justify-center"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImageIdx((prev) =>
+                          prev === gallery.length - 1 ? 0 : prev + 1
+                        )
+                      }
+                      aria-label="Next image"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 border border-slate-200 text-[#333333] hover:border-[#008DEB] hover:text-[#008DEB] flex items-center justify-center"
+                    >
+                      ›
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Thumbnail Strip */}
+              {gallery.length > 1 && (
+                <div className="flex flex-wrap gap-3">
+                  {gallery.map((imgUrl, idx) => (
+                    <button
+                      key={imgUrl}
+                      type="button"
+                      onClick={() => setActiveImageIdx(idx)}
+                      className={`w-24 h-20 border bg-white p-1 overflow-hidden transition-colors ${
+                        activeImageIdx === idx
+                          ? "border-2 border-[#008DEB]"
+                          : "border-slate-200 hover:border-slate-400"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={imgUrl}
+                        alt={`${title} thumbnail ${idx + 1}`}
+                        className="w-full h-full object-contain"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Right Column: H1, Summary, Classification Pill, Contact, 2 Pill CTAs (6 cols) */}
+            <div className="lg:col-span-6 space-y-5">
+              <h1 className="text-[24px] sm:text-[28px] font-normal leading-[1.55] text-[#444444] border-b-2 border-[#008DEB] pb-3">
+                {title}
+              </h1>
+
+              <p className="text-[15px] sm:text-[16px] text-[#666666] leading-[1.8]">
+                {lang === "vi" ? product.summaryVi : product.summaryEn}
+              </p>
+
+              <div>
+                <Link
+                  href="/san-pham"
+                  className="inline-block px-4 py-1.5 rounded-full text-xs font-medium bg-[#F5F8FB] text-[#008DEB] border border-[#008DEB]/30 hover:bg-[#008DEB] hover:text-white transition-colors"
+                >
+                  {lang === "vi" ? "Danh mục Sản phẩm BKCT" : "BKCT Product Catalog"}
+                </Link>
+              </div>
+
+              <div className="pt-2 space-y-2 text-[15px]">
+                <div className="flex items-center gap-2 text-[#008DEB] font-semibold">
+                  <span>☎</span>
+                  <a
+                    href="https://zalo.me/0963387126"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline font-tabular"
+                  >
+                    Zalo / WhatsApp: 0963 387 126
+                  </a>
+                </div>
+                <div className="text-[#444444]">
+                  Email:{" "}
+                  <a href="mailto:bkctjsc@gmail.com" className="text-[#008DEB] hover:underline">
+                    bkctjsc@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              {/* 2 Pill Action Buttons (border-radius: 30px) */}
+              <div className="pt-3 flex flex-wrap gap-3">
+                <a
+                  href="#inquiry-form"
+                  className="btn-press inline-flex items-center justify-center px-6 py-2.5 rounded-[30px] text-[14px] font-normal bg-[#484848] text-white hover:bg-[#0A2540]"
+                >
+                  {lang === "vi" ? "Tư vấn ngay" : "Consulting"}
+                </a>
+
+                <a
+                  href="#related-products"
+                  className="btn-press inline-flex items-center justify-center px-6 py-2.5 rounded-[30px] text-[14px] font-normal bg-[#008DEB] text-white hover:bg-[#0A2540]"
+                >
+                  {lang === "vi" ? "Sản phẩm liên quan" : "Recommended"}
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Product Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-4">
-            <h1 className="text-3xl sm:text-4xl xl:text-[48px] font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
-              {lang === "vi" ? product.nameVi : product.nameEn}
-            </h1>
-            <p className="text-base sm:text-lg text-[#333333] leading-relaxed">
-              {lang === "vi" ? product.overviewVi : product.overviewEn}
-            </p>
-            <div className="pt-2 flex flex-wrap gap-4">
-              <Link
-                href="/lien-he"
-                className="btn-press px-7 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[1.2px] bg-[#008DEB] text-white hover:bg-[#0A2540]"
-              >
-                {lang === "vi" ? "Yêu cầu Báo giá và Tài liệu" : "Request Quote and Specs"}
-              </Link>
+        {/* DETAIL SECTION: Full-width Accent Bar + Stacked Content */}
+        <div className="bg-white">
+          {/* Bar Header (hbfyhb.cn .e_container-78 style) */}
+          <div className="bg-[#0A2540] w-full">
+            <div className="bg-[#008DEB] text-white text-[18px] font-bold h-[54px] px-8 inline-flex items-center">
+              {lang === "vi" ? "Chi tiết sản phẩm" : "Detailed"}
             </div>
           </div>
 
-          <div className="lg:col-span-5 border border-slate-200 bg-[#F5F8FB] p-6 space-y-3">
-            <div className="font-mono text-xs uppercase tracking-wider text-[#5A6A7E]">
-              {product.image
-                ? lang === "vi"
-                  ? "Hình ảnh Thiết bị Thực tế"
-                  : "Equipment Photograph"
-                : lang === "vi"
-                  ? "Sơ đồ nguyên lý cấu trúc"
-                  : "System Architecture"}
+          <div className="p-6 sm:p-8 space-y-8 text-[#333333]">
+            {/* 1. Introduction of instrument */}
+            <div className="space-y-2.5">
+              <h2 className="text-[16px] font-bold text-[#333333]">
+                {lang === "vi" ? "Giới thiệu thiết bị" : "Introduction of instrument"}
+              </h2>
+              <p className="text-[16px] leading-[26px] text-[#333333]">
+                {lang === "vi" ? product.overviewVi : product.overviewEn}
+              </p>
             </div>
-            {product.image ? (
-              <div className="bg-white border border-slate-200 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={product.image}
-                  alt={lang === "vi" ? product.nameVi : product.nameEn}
-                  className="w-full h-auto max-h-[340px] object-cover"
+
+            {/* 2. Features & Applications */}
+            <div className="space-y-3">
+              <h2 className="text-[16px] font-bold text-[#333333]">
+                {lang === "vi" ? "Đặc điểm nổi bật" : "Features"}
+              </h2>
+              <ol className="list-decimal pl-5 space-y-2 text-[15px] leading-[24px] text-[#333333]">
+                {(lang === "vi" ? product.highlightsVi : product.highlightsEn).map(
+                  (item, idx) => (
+                    <li key={idx}>{item}</li>
+                  )
+                )}
+              </ol>
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-[16px] font-bold text-[#333333]">
+                {lang === "vi" ? "Ứng dụng thiết bị" : "Applications"}
+              </h2>
+              <p className="text-[15px] leading-[24px] text-[#333333]">
+                {lang === "vi" ? product.applicationsVi : product.applicationsEn}
+              </p>
+            </div>
+
+            {/* 3. Technical Parameters Table (hbfyhb.cn bordered table style) */}
+            <div className="space-y-3 overflow-x-auto">
+              <h2 className="text-[16px] font-bold text-[#333333]">
+                {lang === "vi" ? "Thông số kỹ thuật" : "Technical Parameters"}
+              </h2>
+              <table className="w-full text-left border border-black border-collapse text-[13px] sm:text-[14px]">
+                <thead>
+                  <tr className="bg-[#d9d9d9] text-[#303133]">
+                    <th className="py-2.5 px-3 border border-black font-semibold">
+                      {lang === "vi" ? "Hạng mục" : "Items"}
+                    </th>
+                    <th className="py-2.5 px-3 border border-black font-semibold">
+                      {lang === "vi" ? "Thông số" : "Parameter"}
+                    </th>
+                    <th className="py-2.5 px-3 border border-black font-semibold">
+                      {lang === "vi" ? "Ý nghĩa ứng dụng" : "Application Benefit"}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="font-tabular">
+                  {product.specs.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-[#F5F8FB]">
+                      <td className="py-2.5 px-3 border border-black font-medium text-[#0A2540]">
+                        {lang === "vi" ? row.featureVi : row.featureEn}
+                      </td>
+                      <td className="py-2.5 px-3 border border-black text-[#008DEB] font-medium">
+                        {lang === "vi" ? row.specVi : row.specEn}
+                      </td>
+                      <td className="py-2.5 px-3 border border-black text-[#333333]">
+                        {lang === "vi" ? row.benefitVi : row.benefitEn}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Folder-loaded Articles (e.g., Soi chiếu tia X detailed brief) */}
+            <FolderArticleList
+              articles={articles}
+              lang={lang}
+              onOpenArticle={setOpenArticle}
+            />
+          </div>
+        </div>
+
+        {/* RELATED PRODUCTS (4-column row matching hbfyhb.cn) */}
+        <div id="related-products" className="bg-white p-6 sm:p-8 space-y-6">
+          <h2 className="text-[20px] font-bold text-[#333333] border-b border-slate-200 pb-3">
+            {lang === "vi" ? "Sản phẩm liên quan" : "Related Products"}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {relatedProducts.map((rel) => (
+              <ProductCard key={rel.slug} product={rel} lang={lang} />
+            ))}
+          </div>
+        </div>
+
+        {/* CONSULTATION FORM (hbfyhb.cn bottom inquiry card) */}
+        <div id="inquiry-form" className="bg-white p-6 sm:p-10 space-y-6">
+          <div className="text-center space-y-1">
+            <h2 className="text-[22px] font-bold text-[#0A2540]">
+              {lang === "vi" ? "Tư vấn sản phẩm" : "Welcome your product consultation"}
+            </h2>
+            <p className="text-[14px] text-[#666666]">
+              {lang === "vi"
+                ? "Liên hệ nhanh qua Zalo/WhatsApp 0963 387 126 hoặc gửi thông tin bên dưới"
+                : "Contact via Zalo/WhatsApp +84 963 387 126 or submit your inquiry below"}
+            </p>
+          </div>
+
+          {formSubmitted ? (
+            <div className="max-w-xl mx-auto p-5 border border-emerald-200 bg-emerald-50 text-emerald-800 text-center text-sm">
+              {lang === "vi"
+                ? "Cảm ơn quý khách. Kỹ sư BKCT sẽ phản hồi sớm qua Zalo 0963 387 126 hoặc email bkctjsc@gmail.com."
+                : "Thank you. BKCT engineers will reply shortly via WhatsApp or bkctjsc@gmail.com."}
+            </div>
+          ) : (
+            <form
+              onSubmit={handleInquirySubmit}
+              className="max-w-3xl mx-auto space-y-4 text-[14px]"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input
+                  type="tel"
+                  required
+                  placeholder={lang === "vi" ? "Số điện thoại / Zalo *" : "Phone / WhatsApp *"}
+                  className="w-full px-4 py-3 border border-slate-300 bg-white text-[#333333] focus:border-[#008DEB] focus:outline-none"
+                />
+                <input
+                  type="email"
+                  required
+                  placeholder="Email *"
+                  className="w-full px-4 py-3 border border-slate-300 bg-white text-[#333333] focus:border-[#008DEB] focus:outline-none"
                 />
               </div>
-            ) : (
-              <ProductSchematic slug={product.slug} />
-            )}
-          </div>
+              <textarea
+                rows={4}
+                placeholder={lang === "vi" ? "Nhu cầu tư vấn hoặc thông số mẫu thử..." : "Your requirements or sample details..."}
+                className="w-full px-4 py-3 border border-slate-300 bg-white text-[#333333] focus:border-[#008DEB] focus:outline-none resize-none"
+              ></textarea>
+              <div className="text-center pt-2">
+                <button
+                  type="submit"
+                  className="btn-press inline-flex items-center justify-center w-[220px] h-[45px] rounded-[30px] bg-[#008DEB] text-white text-[14px] font-medium hover:bg-[#0A2540]"
+                >
+                  {lang === "vi" ? "Gửi yêu cầu ngay" : "Submit immediately"}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
-
-        {/* 3-Column Specification Table */}
-        <div className="border border-slate-200 bg-white p-6 sm:p-8 space-y-4 overflow-x-auto">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)]">
-            {lang === "vi" ? "Thông số Kỹ thuật Đặc trưng" : "Key Technical Specifications"}
-          </h2>
-          <table className="w-full text-left text-sm sm:text-base border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 text-[#5A6A7E] font-mono text-xs uppercase">
-                <th className="py-3.5 pr-4 font-semibold">
-                  {lang === "vi" ? "Thành phần" : "Feature"}
-                </th>
-                <th className="py-3.5 px-4 font-semibold">
-                  {lang === "vi" ? "Thông số" : "Specification"}
-                </th>
-                <th className="py-3.5 pl-4 font-semibold">
-                  {lang === "vi" ? "Giá trị ứng dụng" : "Benefit"}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 font-tabular">
-              {product.specs.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#F5F8FB]/60">
-                  <td className="py-4 pr-4 font-semibold text-[#0A2540] whitespace-nowrap">
-                    {lang === "vi" ? row.featureVi : row.featureEn}
-                  </td>
-                  <td className="py-4 px-4 font-mono text-[#008DEB] font-medium">
-                    {lang === "vi" ? row.specVi : row.specEn}
-                  </td>
-                  <td className="py-4 pl-4 text-[#333333]">
-                    {lang === "vi" ? row.benefitVi : row.benefitEn}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Applications */}
-        <div className="border border-slate-200 bg-[#F5F8FB] p-6 sm:p-8 space-y-2">
-          <div className="font-mono text-xs uppercase tracking-wider text-[#008DEB] font-bold">
-            {lang === "vi" ? "Lĩnh vực Ứng dụng" : "Applications"}
-          </div>
-          <p className="text-base sm:text-lg text-[#0A2540] leading-relaxed">
-            {lang === "vi" ? product.applicationsVi : product.applicationsEn}
-          </p>
-        </div>
-
-        {/* Folder-loaded Articles */}
-        <FolderArticleList
-          articles={articles}
-          lang={lang}
-          onOpenArticle={setOpenArticle}
-        />
       </div>
 
       <ArticleModal
