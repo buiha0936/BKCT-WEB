@@ -190,13 +190,13 @@ export const PRODUCT_LINES: ProductLine[] = [
     image: "/images/articles/radguard-p45-000.png",
     images: ["/images/articles/radguard-p45-000.png"],
     summaryVi:
-      "Thiết bị cảnh báo và giám sát bức xạ đa kênh RADGUARD P45 (Alpha, Beta, Gamma, Tia X) đầu dò Pancake Ø45 mm, lọc tia 3 vị trí tự động Hall và cổng mở rộng Smart Probe IP68.",
+      "Thiết bị giám sát bức xạ P45 (Alpha, Beta, Gamma, Tia X) đầu dò Pancake Ø45 mm, lọc tia 3 vị trí tự động Hall và cổng mở rộng Smart Probe IP68.",
     summaryEn:
-      "RADGUARD P45 multi-channel radiation warning and monitoring device (Alpha, Beta, Gamma, X-Ray) with Ø45 mm Pancake GM detector, Auto-Filter Hall recognition, and IP68 Smart Probe port.",
+      "P45 Radiation Monitoring Device (Alpha, Beta, Gamma, X-Ray) with Ø45 mm Pancake GM detector, Auto-Filter Hall recognition, and IP68 Smart Probe port.",
     overviewVi:
-      "RADGUARD P45 là thiết bị đo lường, khảo sát nhiễm bẩn bề mặt và cảnh báo bức xạ thế hệ mới, tích hợp đồng thời khả năng cơ động của máy khảo sát hiện trường với sự bền bỉ của trạm giám sát bức xạ cố định 24/7. Thiết bị sử dụng đầu dò ống đếm Geiger-Müller dạng Pancake cửa sổ mica mỏng Ø45 mm độ nhạy cao, kết hợp cổng giao tiếp số RS-485 mở rộng đầu dò phổ Gamma NaI(Tl)/CsI(Tl) và đầu dò Neutron.",
+      "Thiết bị giám sát bức xạ P45 là thiết bị đo lường, khảo sát nhiễm bẩn bề mặt và cảnh báo bức xạ thế hệ mới, tích hợp đồng thời khả năng cơ động của máy khảo sát hiện trường với sự bền bỉ của trạm giám sát bức xạ cố định 24/7. Thiết bị sử dụng đầu dò ống đếm Geiger-Müller dạng Pancake cửa sổ mica mỏng Ø45 mm độ nhạy cao, kết hợp cổng giao tiếp số RS-485 mở rộng đầu dò phổ Gamma NaI(Tl)/CsI(Tl) và đầu dò Neutron.",
     overviewEn:
-      "RADGUARD P45 is a next-generation radiation survey, surface contamination, and warning instrument combining handheld mobility with 24/7 fixed-station durability. It features a high-sensitivity Ø45 mm thin-mica-window Pancake GM detector, Auto-Filter Hall recognition, and a 5-pin RS-485 Smart Probe port for external NaI(Tl)/CsI(Tl) gamma or neutron probes.",
+      "The P45 Radiation Monitoring Device is a next-generation radiation survey, surface contamination, and warning instrument combining handheld mobility with 24/7 fixed-station durability. It features a high-sensitivity Ø45 mm thin-mica-window Pancake GM detector, Auto-Filter Hall recognition, and a 5-pin RS-485 Smart Probe port for external NaI(Tl)/CsI(Tl) gamma or neutron probes.",
     highlightsVi: [
       "Đầu dò Pancake GM cửa sổ mica mỏng Ø45 mm đo đa tia Alpha, Beta, Gamma và Tia X độ nhạy cao.",
       "Cơ cấu thanh trượt lọc tia 3 vị trí tích hợp cảm biến từ Hall tự động chuyển đổi hệ số hiệu chuẩn.",
@@ -217,8 +217,8 @@ export const PRODUCT_LINES: ProductLine[] = [
       {
         featureVi: "Model và Đầu dò nội tại",
         featureEn: "Model and Internal Detector",
-        specVi: "RADGUARD P45 — Pancake GM Ø45 mm (mica 1.5–2.0 mg/cm²)",
-        specEn: "RADGUARD P45 — Ø45 mm Pancake GM (1.5–2.0 mg/cm² mica)",
+        specVi: "Thiết bị giám sát bức xạ P45 — Pancake GM Ø45 mm (mica 1.5–2.0 mg/cm²)",
+        specEn: "P45 Radiation Monitoring Device — Ø45 mm Pancake GM (1.5–2.0 mg/cm² mica)",
         benefitVi: "Độ nhạy cao với đồng thời tia Alpha, Beta, Gamma và Tia X",
         benefitEn: "High sensitivity across Alpha, Beta, Gamma, and X-Ray",
       },

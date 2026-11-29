@@ -1,6 +1,6 @@
 ---
-title: "RADGUARD P45 — Thiết bị cảnh báo và giám sát bức xạ đa kênh chuyên dụng"
-title_en: "RADGUARD P45 — Multi-Channel Radiation Warning and Monitoring Device"
+title: "Thiết bị giám sát bức xạ P45"
+title_en: "P45 Radiation Monitoring Device"
 date: "2026-11-29"
 summary: "Thiết bị cảnh báo và giám sát bức xạ đa kênh (Alpha, Beta, Gamma, Tia X) sử dụng đầu dò Pancake Ø45 mm, tích hợp cơ cấu lọc tia 3 vị trí tự động Hall, cổng mở rộng Smart Probe IP68 và đế trạm sạc Pogo-pin 24/7."
 summary_en: "Multi-channel radiation warning and monitoring device (Alpha, Beta, Gamma, X-Ray) with Ø45 mm Pancake GM detector, 3-position Auto-Filter Hall recognition, IP68 Smart Probe port, and 24/7 Pogo-pin docking station."
