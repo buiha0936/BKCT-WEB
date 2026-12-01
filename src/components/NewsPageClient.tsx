@@ -70,6 +70,20 @@ export function NewsListClient({ articles }: { articles: ContentArticle[] }) {
   );
 }
 
+function renderInlineBold(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-semibold text-[#0A2540]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
+
 export function NewsArticleClient({ article }: { article: ContentArticle }) {
   const { lang } = useLang();
   const title = lang === "vi" ? article.titleVi : article.titleEn;
@@ -130,7 +144,35 @@ export function NewsArticleClient({ article }: { article: ContentArticle }) {
                 </h3>
               );
             }
-            return <p key={idx}>{t}</p>;
+            const imgMatch = t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+            if (imgMatch) {
+              return (
+                <figure key={idx} className="my-6 border border-slate-200 bg-[#F5F8FB] p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={imgMatch[2]}
+                    alt={imgMatch[1]}
+                    className="w-full h-auto max-h-[460px] object-contain mx-auto"
+                  />
+                  {imgMatch[1] && (
+                    <figcaption className="mt-2.5 text-center text-sm text-[#5A6A7E] italic">
+                      {imgMatch[1]}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+            const lines = t.split("\n").map((l) => l.trim());
+            if (lines.every((l) => l.startsWith("- ") || l.startsWith("* "))) {
+              return (
+                <ul key={idx} className="list-disc pl-6 space-y-2.5">
+                  {lines.map((l, lIdx) => (
+                    <li key={lIdx}>{renderInlineBold(l.slice(2).trim())}</li>
+                  ))}
+                </ul>
+              );
+            }
+            return <p key={idx}>{renderInlineBold(t)}</p>;
           })}
         </div>
 
