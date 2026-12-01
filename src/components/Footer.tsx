@@ -129,7 +129,7 @@ export default function Footer() {
       <div className="border-t border-white/10 py-4 bg-[#06182B]">
         <div className="container-fluid flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <div>
-            © 2026 CÔNG TY CỔ PHẦN CÔNG NGHỆ BKCT. ALL RIGHTS RESERVED.
+            © 2026 CÔNG TY CỔ PHẦN BKCT. ALL RIGHTS RESERVED.
           </div>
           <div className="font-mono text-xs text-slate-400">
             TINH HOA VẬT LÝ — TRÍ TUỆ VIỆT NAM

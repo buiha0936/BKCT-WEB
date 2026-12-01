@@ -31,7 +31,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "BKCT | Tinh hoa Vật lý - Trí tuệ Việt Nam",
   description:
-    "Công ty Cổ phần Công nghệ BKCT — Nghiên cứu, thiết kế và chế tạo hệ thống chụp cắt lớp điện toán chùm tia hình nón (CBCT), Micro-CT, thiết bị chụp ảnh bức xạ, đầu dò bức xạ và thiết bị đo lường điều khiển bức xạ trong công nghiệp.",
+    "Công ty Cổ phần BKCT — Nghiên cứu, thiết kế và chế tạo hệ thống chụp cắt lớp điện toán chùm tia hình nón (CBCT), Micro-CT, thiết bị chụp ảnh bức xạ, đầu dò bức xạ và thiết bị đo lường điều khiển bức xạ trong công nghiệp.",
   keywords: [
     "BKCT",
     "Tinh hoa Vật lý - Trí tuệ Việt Nam",

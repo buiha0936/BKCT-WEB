@@ -100,7 +100,7 @@ export default function ContactPageClient() {
                   {lang === "vi" ? "ĐỊA CHỈ CÔNG TY" : "COMPANY ADDRESS"}
                 </div>
                 <div className="text-base sm:text-lg font-semibold text-[#0A2540]">
-                  CÔNG TY CỔ PHẦN CÔNG NGHỆ BKCT
+                  CÔNG TY CỔ PHẦN BKCT
                 </div>
                 <div className="text-sm sm:text-base text-[#333333]">
                   {lang === "vi"

@@ -1,22 +1,45 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import XRayInspector from "./XRayInspector";
 
 interface HeroSectionProps {
   lang: "vi" | "en";
 }
 
+const HERO_PHOTOS = [
+  {
+    src: "/images/hero/industrial-xray-real.jpg",
+    labelVi: "Kiểm tra X-quang công nghiệp",
+    labelEn: "Industrial X-Ray NDT",
+    captionVi: "Kiểm tra ảnh chụp bức xạ tia X trong thử nghiệm không phá hủy (NDT)",
+    captionEn: "Real industrial X-ray radiograph evaluation in non-destructive testing",
+  },
+  {
+    src: "/images/hero/micro-ct-3d-real.jpg",
+    labelVi: "Tái tạo Micro-CT 3D",
+    labelEn: "3D Micro-CT Volume",
+    captionVi: "Ảnh tái tạo cấu trúc vi mô 3D từ dữ liệu chụp cắt lớp Micro-CT",
+    captionEn: "3D microstructural reconstruction from Micro-CT tomographic data",
+  },
+  {
+    src: "/images/articles/bkct-cbct-desk-front.png",
+    labelVi: "Hệ thống BKCT-CT70D",
+    labelEn: "BKCT-CT70D System",
+    captionVi: "Hệ thống chụp cắt lớp CT hình nón để bàn nội địa hóa BKCT-CT70D",
+    captionEn: "Localized desktop cone-beam CT system BKCT-CT70D",
+  },
+];
+
 export default function HeroSection({ lang }: HeroSectionProps) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const current = HERO_PHOTOS[activeIdx];
+
   return (
     <section
       id="home"
       className="relative pt-28 pb-16 md:pt-36 md:pb-24 bg-white border-b border-slate-200 overflow-hidden"
     >
-      {/* Subtle Coordinate Grid */}
-      <div className="absolute inset-0 bg-tech-grid pointer-events-none"></div>
-
       <div className="container-fluid relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-center">
           {/* Left Column */}
@@ -30,10 +53,10 @@ export default function HeroSection({ lang }: HeroSectionProps) {
               </div>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-[58px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.12]">
               {lang === "vi"
-                ? "Hệ thống Chụp cắt lớp Tia X và Đo lường Bức xạ Tự chủ"
-                : "Sovereign X-Ray Tomography and Precision Radiation Systems"}
+                ? "Nội địa hóa hệ thống chụp ảnh cắt lớp và đo lường bức xạ"
+                : "Localization of Tomography and Radiation Measurement Systems"}
             </h1>
 
             <p className="text-base sm:text-lg xl:text-xl text-[#333333] leading-relaxed max-w-2xl">
@@ -99,9 +122,39 @@ export default function HeroSection({ lang }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column */}
+          {/* Right Column: Real-world X-Ray & Tomography Photography */}
           <div className="lg:col-span-6">
-            <XRayInspector lang={lang} />
+            <div className="bg-white border border-slate-200 shadow-sm overflow-hidden">
+              <div className="aspect-[16/10] w-full bg-[#F5F8FB] overflow-hidden">
+                <img
+                  src={current.src}
+                  alt={lang === "vi" ? current.captionVi : current.captionEn}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="p-4 sm:p-5 bg-white border-t border-slate-200 space-y-3">
+                <p className="text-sm font-medium text-[#0A2540]">
+                  {lang === "vi" ? current.captionVi : current.captionEn}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {HERO_PHOTOS.map((item, idx) => (
+                    <button
+                      key={item.src}
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                        activeIdx === idx
+                          ? "bg-[#008DEB] text-white"
+                          : "bg-[#F5F8FB] text-[#5A6A7E] hover:text-[#0A2540]"
+                      }`}
+                    >
+                      {lang === "vi" ? item.labelVi : item.labelEn}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

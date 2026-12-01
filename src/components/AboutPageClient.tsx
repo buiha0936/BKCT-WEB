@@ -99,7 +99,7 @@ export default function AboutPageClient({
                 {lang === "vi" ? (
                   <>
                     <p>
-                      Tên gọi <strong className="text-[#0A2540]">BKCT (Công ty Cổ phần Công nghệ BKCT)</strong> gắn liền với cột mốc khoa học kỹ thuật mang tính lịch sử: hệ thống chụp cắt lớp điện toán chùm tia hình nón đầu tiên được nghiên cứu, thiết kế và chế tạo thành công hoàn toàn bởi đội ngũ các nhà khoa học Việt Nam.
+                      Tên gọi <strong className="text-[#0A2540]">BKCT (Công ty Cổ phần BKCT)</strong> gắn liền với cột mốc khoa học kỹ thuật mang tính lịch sử: hệ thống chụp cắt lớp điện toán chùm tia hình nón đầu tiên được nghiên cứu, thiết kế và chế tạo thành công hoàn toàn bởi đội ngũ các nhà khoa học Việt Nam.
                     </p>
                     <p>
                       Khác với các doanh nghiệp thương mại đơn thuần nhập khẩu thiết bị nguyên chiếc hoặc lắp ráp gia công theo bản vẽ nước ngoài, BKCT sở hữu năng lực làm chủ toàn diện chuỗi vật lý bức xạ, từ mô phỏng tương tác photon – vật chất, thiết kế mạch điện tử hạt nhân tốc độ cao, thuật toán tái tạo ảnh ba chiều cho đến hệ thống điều khiển cơ điện tử chính xác.
@@ -111,7 +111,7 @@ export default function AboutPageClient({
                 ) : (
                   <>
                     <p>
-                      The name <strong className="text-[#0A2540]">BKCT (BKCT Technology Joint Stock Company)</strong> is tied to a historic scientific and technical milestone: the first Cone-Beam Computed Tomography (CBCT) system fully researched, designed, and manufactured by a team of Vietnamese scientists.
+                      The name <strong className="text-[#0A2540]">BKCT (BKCT Joint Stock Company)</strong> is tied to a historic scientific and technical milestone: the first Cone-Beam Computed Tomography (CBCT) system fully researched, designed, and manufactured by a team of Vietnamese scientists.
                     </p>
                     <p>
                       Unlike commercial distributors that merely import turnkey equipment or assemble parts from foreign blueprints, BKCT possesses comprehensive sovereignty over the entire radiation physics chain—from photon–matter interaction simulation and high-speed nuclear electronics design to 3D volumetric reconstruction algorithms and precision mechatronic control systems.

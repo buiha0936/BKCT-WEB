@@ -64,8 +64,8 @@ export default function HomeClient({ content }: HomeClientProps) {
             </h2>
             <p className="text-base sm:text-lg text-[#333333] leading-relaxed">
               {lang === "vi"
-                ? "Tên gọi BKCT (Công ty Cổ phần Công nghệ BKCT) gắn liền với cột mốc khoa học kỹ thuật mang tính lịch sử: hệ thống chụp cắt lớp điện toán chùm tia hình nón đầu tiên được nghiên cứu, thiết kế và chế tạo thành công hoàn toàn bởi đội ngũ các nhà khoa học Việt Nam."
-                : "The name BKCT (BKCT Technology Joint Stock Company) is tied to a historic scientific and technical milestone: the first Cone-Beam Computed Tomography (CBCT) system fully researched, designed, and manufactured by a team of Vietnamese scientists."}
+                ? "Tên gọi BKCT (Công ty Cổ phần BKCT) gắn liền với cột mốc khoa học kỹ thuật mang tính lịch sử: hệ thống chụp cắt lớp điện toán chùm tia hình nón đầu tiên được nghiên cứu, thiết kế và chế tạo thành công hoàn toàn bởi đội ngũ các nhà khoa học Việt Nam."
+                : "The name BKCT (BKCT Joint Stock Company) is tied to a historic scientific and technical milestone: the first Cone-Beam Computed Tomography (CBCT) system fully researched, designed, and manufactured by a team of Vietnamese scientists."}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
