@@ -33,7 +33,7 @@ export default function HomeClient({ content }: HomeClientProps) {
                   <div className="font-mono text-xs font-bold uppercase text-[#008DEB]">
                     {lang === "vi" ? art.tagVi : art.tagEn} · {art.date}
                   </div>
-                  <h3 className="text-lg font-bold text-[#0A2540]">
+                  <h3 className="text-lg font-bold text-[#008DEB]">
                     {lang === "vi" ? art.titleVi : art.titleEn}
                   </h3>
                   <p className="text-sm text-[#333333]">
@@ -57,7 +57,7 @@ export default function HomeClient({ content }: HomeClientProps) {
             <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
               {lang === "vi" ? "Về BKCT" : "About BKCT"}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#008DEB] leading-[1.15]">
               {lang === "vi"
                 ? "Cột mốc Khoa học và Năng lực Tự chủ Công nghệ"
                 : "Scientific Milestone and Technological Sovereignty"}
@@ -93,7 +93,7 @@ export default function HomeClient({ content }: HomeClientProps) {
             <div className="font-mono text-xs font-bold uppercase tracking-[1.2px] text-[#008DEB]">
               Contact
             </div>
-            <h3 className="text-2xl font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)]">
+            <h3 className="text-2xl font-bold text-[#008DEB]">
               {lang === "vi"
                 ? "Kết nối Trực tiếp với BKCT"
                 : "Connect Directly with BKCT"}

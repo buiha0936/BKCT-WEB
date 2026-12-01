@@ -133,7 +133,7 @@ export default function ProductDetailClient({
 
             {/* Right Column: H1, Summary, Classification Pill, Contact, 2 Pill CTAs (6 cols) */}
             <div className="lg:col-span-6 space-y-5">
-              <h1 className="text-[24px] sm:text-[28px] font-normal leading-[1.55] text-[#444444] border-b-2 border-[#008DEB] pb-3">
+              <h1 className="text-[24px] sm:text-[28px] font-bold leading-[1.45] text-[#008DEB] border-b-2 border-[#008DEB] pb-3">
                 {title}
               </h1>
 
@@ -202,7 +202,7 @@ export default function ProductDetailClient({
           <div className="p-6 sm:p-8 space-y-8 text-[#333333]">
             {/* 1. Introduction of instrument */}
             <div className="space-y-2.5">
-              <h2 className="text-[16px] font-bold text-[#333333]">
+              <h2 className="text-[16px] font-bold text-[#008DEB]">
                 {lang === "vi" ? "Giới thiệu thiết bị" : "Introduction of instrument"}
               </h2>
               <p className="text-[16px] leading-[26px] text-[#333333]">
@@ -212,7 +212,7 @@ export default function ProductDetailClient({
 
             {/* 2. Features & Applications */}
             <div className="space-y-3">
-              <h2 className="text-[16px] font-bold text-[#333333]">
+              <h2 className="text-[16px] font-bold text-[#008DEB]">
                 {lang === "vi" ? "Đặc điểm nổi bật" : "Features"}
               </h2>
               <ol className="list-decimal pl-5 space-y-2 text-[15px] leading-[24px] text-[#333333]">
@@ -225,7 +225,7 @@ export default function ProductDetailClient({
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-[16px] font-bold text-[#333333]">
+              <h2 className="text-[16px] font-bold text-[#008DEB]">
                 {lang === "vi" ? "Ứng dụng thiết bị" : "Applications"}
               </h2>
               <p className="text-[15px] leading-[24px] text-[#333333]">
@@ -235,7 +235,7 @@ export default function ProductDetailClient({
 
             {/* 3. Technical Parameters Table (hbfyhb.cn bordered table style) */}
             <div className="space-y-3 overflow-x-auto">
-              <h2 className="text-[16px] font-bold text-[#333333]">
+              <h2 className="text-[16px] font-bold text-[#008DEB]">
                 {lang === "vi" ? "Thông số kỹ thuật" : "Technical Parameters"}
               </h2>
               <table className="w-full text-left border border-black border-collapse text-[13px] sm:text-[14px]">
@@ -281,7 +281,7 @@ export default function ProductDetailClient({
 
         {/* RELATED PRODUCTS (4-column row matching hbfyhb.cn) */}
         <div id="related-products" className="bg-white p-6 sm:p-8 space-y-6">
-          <h2 className="text-[20px] font-bold text-[#333333] border-b border-slate-200 pb-3">
+          <h2 className="text-[20px] font-bold text-[#008DEB] border-b border-slate-200 pb-3">
             {lang === "vi" ? "Sản phẩm liên quan" : "Related Products"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -294,7 +294,7 @@ export default function ProductDetailClient({
         {/* CONSULTATION FORM (hbfyhb.cn bottom inquiry card) */}
         <div id="inquiry-form" className="bg-white p-6 sm:p-10 space-y-6">
           <div className="text-center space-y-1">
-            <h2 className="text-[22px] font-bold text-[#0A2540]">
+            <h2 className="text-[22px] font-bold text-[#008DEB]">
               {lang === "vi" ? "Tư vấn sản phẩm" : "Welcome your product consultation"}
             </h2>
             <p className="text-[14px] text-[#666666]">

@@ -36,7 +36,7 @@ function renderMarkdownBlocks(markdown: string): React.ReactNode[] {
       nodes.push(
         <h4
           key={idx}
-          className="text-xl sm:text-2xl font-bold text-[#0A2540] pt-2 font-[family-name:var(--font-space-grotesk)]"
+          className="text-xl sm:text-2xl font-bold text-[#008DEB] pt-2"
         >
           {trimmed.slice(3).trim()}
         </h4>
@@ -181,7 +181,7 @@ export default function ArticleModal({
           </button>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-tight">
+        <h3 className="text-2xl sm:text-3xl font-bold text-[#008DEB] leading-tight">
           {title}
         </h3>
 

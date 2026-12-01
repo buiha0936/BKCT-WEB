@@ -109,11 +109,9 @@ export const PRODUCT_LINES: ProductLine[] = [
     contentKey: "imaging",
     nameVi: "Thiết bị chụp ảnh bức xạ",
     nameEn: "Radiation Imaging Systems",
-    image: "/images/articles/xray-soi-chieu-main.png",
+    image: "/images/articles/xray-soi-chieu-machine.jpg",
     images: [
-      "/images/articles/xray-soi-chieu-main.png",
-      "/images/articles/xray-soi-chieu-quy-trinh.png",
-      "/images/articles/xray-soi-chieu-kich-thuoc.png",
+      "/images/articles/xray-soi-chieu-machine.jpg",
     ],
     summaryVi:
       "Thiết bị soi chiếu tia X công nghiệp nội địa hóa tích hợp AI lần đầu tiên được sản xuất tại Việt Nam, kết cấu Inox SUS316 tốc độ tới 2 m/s.",

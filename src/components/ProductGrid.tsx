@@ -30,7 +30,7 @@ export default function ProductGrid({ lang }: ProductGridProps) {
             <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
               {lang === "vi" ? "Sản phẩm và Giải pháp" : "Products and Solutions"}
             </div>
-            <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#008DEB] leading-[1.15]">
               {lang === "vi"
                 ? "Danh mục Sản phẩm của BKCT"
                 : "BKCT Product Categories"}
@@ -149,7 +149,7 @@ export default function ProductGrid({ lang }: ProductGridProps) {
                   <div className="font-mono text-xs font-bold uppercase tracking-[1.2px] text-[#008DEB]">
                     {lang === "vi" ? "Tổng quan danh mục" : "Category Overview"}
                   </div>
-                  <h3 className="text-xl font-bold text-[#0A2540]">
+                  <h3 className="text-xl font-bold text-[#008DEB]">
                     {lang === "vi"
                       ? selectedProduct.nameVi
                       : selectedProduct.nameEn}

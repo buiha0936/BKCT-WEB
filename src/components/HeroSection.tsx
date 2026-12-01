@@ -53,7 +53,7 @@ export default function HeroSection({ lang }: HeroSectionProps) {
               </div>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.12]">
+            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-tight text-[#008DEB] leading-[1.12]">
               {lang === "vi"
                 ? "Nội địa hóa hệ thống chụp ảnh cắt lớp và đo lường bức xạ"
                 : "Localization of Tomography and Radiation Measurement Systems"}

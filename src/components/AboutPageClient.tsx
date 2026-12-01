@@ -48,7 +48,7 @@ export default function AboutPageClient({
             <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
               {lang === "vi" ? "Về BKCT" : "About BKCT"}
             </div>
-            <h1 className="text-3xl sm:text-4xl xl:text-[48px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl xl:text-[48px] font-bold tracking-tight text-[#008DEB] leading-[1.15]">
               {currentTabLabel}
             </h1>
           </div>
@@ -168,7 +168,7 @@ export default function AboutPageClient({
         {tab === "factory" && (
           <div className="bg-white border border-slate-200 p-6 sm:p-10 space-y-8">
             <div className="max-w-3xl space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#008DEB]">
                 {lang === "vi"
                   ? "Cơ sở Nghiên cứu, Chế tạo và Tích hợp Hệ thống (Factory)"
                   : "Manufacturing, Integration and Calibration Facility"}
@@ -230,7 +230,7 @@ export default function AboutPageClient({
         {tab === "certificate" && (
           <div className="bg-white border border-slate-200 p-6 sm:p-10 space-y-8">
             <div className="max-w-3xl space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#008DEB]">
                 {lang === "vi"
                   ? "Chứng nhận, Tiêu chuẩn và Sở hữu Trí tuệ (Certificate)"
                   : "Certifications, Standards and Intellectual Property"}

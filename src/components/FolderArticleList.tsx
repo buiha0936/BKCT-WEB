@@ -31,7 +31,7 @@ export function FolderArticleList({
               <div className="font-mono text-xs text-[#5A6A7E] font-tabular">
                 {art.date}
               </div>
-              <h4 className="text-base sm:text-lg font-bold text-[#0A2540]">
+              <h4 className="text-base sm:text-lg font-bold text-[#008DEB]">
                 {lang === "vi" ? art.titleVi : art.titleEn}
               </h4>
               <p className="text-sm text-[#333333] leading-relaxed">

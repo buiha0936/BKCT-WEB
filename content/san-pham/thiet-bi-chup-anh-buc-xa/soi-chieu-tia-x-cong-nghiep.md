@@ -4,14 +4,14 @@ titleEn: Vietnam-Made AI-Integrated Industrial X-Ray Inspection System
 tag: Thiết bị Nội địa hóa
 tagEn: Sovereign Hardware
 date: 2026-11-27
-image: /images/articles/xray-soi-chieu-main.png
+image: /images/articles/xray-soi-chieu-machine.jpg
 summary: Thiết bị soi chiếu tia X công nghiệp nội địa hóa tích hợp trí tuệ nhân tạo (AI) lần đầu tiên được nghiên cứu và sản xuất tại Việt Nam, kết cấu Inox SUS316, tốc độ tới 2 m/s cho đa ngành sản xuất.
 summaryEn: The first locally engineered and manufactured AI-integrated industrial X-ray inspection system in Vietnam, built with SUS316 stainless steel at belt speeds up to 2 m/s.
 ---
 
 Hệ thống soi chiếu tia X công nghiệp đa năng tích hợp trí tuệ nhân tạo (AI) là **thiết bị nội địa hóa tích hợp AI lần đầu tiên được nghiên cứu, thiết kế và sản xuất hoàn toàn tại Việt Nam** bởi đội ngũ kỹ sư BKCT. Thiết bị giúp nhìn xuyên thấu bên trong sản phẩm mà không cần cắt mở hay tháo dỡ bao bì, đáp ứng kiểm soát chất lượng 100 phần trăm trên dây chuyền công nghiệp.
 
-![Hệ thống soi chiếu tia X công nghiệp tích hợp AI của BKCT](/images/articles/xray-soi-chieu-main.png)
+![Hệ thống soi chiếu tia X công nghiệp tích hợp AI của BKCT](/images/articles/xray-soi-chieu-machine.jpg)
 
 ## Ưu điểm nổi bật của thiết bị nội địa hóa
 
@@ -20,16 +20,12 @@ Hệ thống soi chiếu tia X công nghiệp đa năng tích hợp trí tuệ n
 - **An toàn bức xạ tuyệt đối:** Buồng chiếu bọc chì T4 chuyên dụng kết hợp rèm chì hai đầu và công tắc khóa liên động tự động ngắt nguồn phát khi mở nắp.
 - **Tháo lắp bảo dưỡng nhanh:** Thiết kế dạng module khóa gài giúp vệ sinh dây băng tải PU và bảo trì cuối ca chỉ trong vài phút.
 
-![Quy trình kiểm tra và phân loại tự động bằng Tia X và AI](/images/articles/xray-soi-chieu-quy-trinh.png)
-
 ## Ứng dụng đa ngành trong sản xuất
 
 - **Ngành giày da, túi xách và may mặc:** Phát hiện mũi kim khâu gãy, đinh ghim, mảnh dao cắt lẫn trong đế giày hoặc túi da; kiểm tra khung sườn bên trong ngay cả khi đã đóng hộp giấy.
 - **Ngành nông sản, hạt và trái cây:** Phát hiện sỏi đá, mảnh thủy tinh, gốm sứ, kim loại trong hạt điều, cà phê, tiêu, đậu; nhận biết rỗng ruột, xốp lõi hoặc sâu đục hạt bên trong củ quả.
 - **Ngành thủy, hải sản đông lạnh và tươi sống:** Phát hiện mảnh xương cá sót trong phi-lê, mảnh vỏ cứng, sỏi cát, lưỡi câu; đánh giá độ đầy thịt và phân cỡ tự động trong môi trường ẩm mặn.
 - **Thực phẩm đóng gói và công nghiệp nhẹ:** Soi xuyên qua túi màng nhôm, hộp thiếc mỏng, lọ thủy tinh mà không bị nhiễu; kiểm tra gãy vỡ hoặc thiếu hụt sản phẩm bên trong bao bì kín.
-
-![Bản vẽ kích thước lắp đặt và mặt điều khiển thiết bị](/images/articles/xray-soi-chieu-kich-thuoc.png)
 
 ## Bảng thông số kỹ thuật cơ bản
 

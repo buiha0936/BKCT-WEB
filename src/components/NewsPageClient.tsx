@@ -23,7 +23,7 @@ export function NewsListClient({ articles }: { articles: ContentArticle[] }) {
           <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
             {lang === "vi" ? "Tin tức và Giải pháp" : "Newsroom and Solutions"}
           </div>
-          <h1 className="text-3xl sm:text-4xl xl:text-[48px] font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
+          <h1 className="text-3xl sm:text-4xl xl:text-[48px] font-bold text-[#008DEB] leading-[1.15]">
             {lang === "vi"
               ? "Công nghệ, Sản phẩm và Giải pháp Tiên tiến"
               : "Technology, Product Updates and Advanced Solutions"}
@@ -51,7 +51,7 @@ export function NewsListClient({ articles }: { articles: ContentArticle[] }) {
                     </span>
                     <span className="text-[#5A6A7E] font-tabular">{art.date}</span>
                   </div>
-                  <h2 className="text-xl font-bold text-[#0A2540] group-hover:text-[#008DEB] transition-colors leading-snug font-[family-name:var(--font-space-grotesk)]">
+                  <h2 className="text-xl font-bold text-[#008DEB] group-hover:text-[#0A2540] transition-colors leading-snug">
                     {lang === "vi" ? art.titleVi : art.titleEn}
                   </h2>
                   <p className="text-sm sm:text-base text-[#333333] leading-relaxed">
@@ -96,7 +96,7 @@ export function NewsArticleClient({ article }: { article: ContentArticle }) {
             <span className="text-slate-300">|</span>
             <span className="text-[#5A6A7E] font-tabular">{article.date}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl xl:text-[46px] font-bold text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
+          <h1 className="text-3xl sm:text-4xl xl:text-[46px] font-bold text-[#008DEB] leading-[1.15]">
             {title}
           </h1>
         </div>
@@ -118,14 +118,14 @@ export function NewsArticleClient({ article }: { article: ContentArticle }) {
             if (!t) return null;
             if (t.startsWith("## ")) {
               return (
-                <h2 key={idx} className="text-2xl font-bold text-[#0A2540] pt-3 font-[family-name:var(--font-space-grotesk)]">
+                <h2 key={idx} className="text-2xl font-bold text-[#008DEB] pt-3">
                   {t.slice(3).trim()}
                 </h2>
               );
             }
             if (t.startsWith("### ")) {
               return (
-                <h3 key={idx} className="text-xl font-bold text-[#0A2540] pt-2">
+                <h3 key={idx} className="text-xl font-bold text-[#008DEB] pt-2">
                   {t.slice(4).trim()}
                 </h3>
               );

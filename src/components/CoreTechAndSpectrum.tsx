@@ -180,7 +180,7 @@ export default function CoreTechAndSpectrum({ lang }: CoreTechAndSpectrumProps) 
           <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
             {lang === "vi" ? "Công nghệ Lõi và Quang phổ" : "Core Technology and Spectroscopy"}
           </div>
-          <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
+          <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#008DEB] leading-[1.15]">
             {lang === "vi"
               ? "Tự chủ Chuỗi Vật lý Bức xạ và Phân tích Phổ MCA"
               : "Radiation Physics Sovereignty and MCA Spectroscopy"}

@@ -19,7 +19,7 @@ export default function NewsSection({ lang, articles }: NewsSectionProps) {
             <div className="font-mono text-sm font-semibold uppercase tracking-[1.2px] text-[#008DEB]">
               {lang === "vi" ? "Tin tức và Giải pháp" : "Newsroom and Solutions"}
             </div>
-            <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#0A2540] font-[family-name:var(--font-space-grotesk)] leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl xl:text-[44px] font-bold tracking-tight text-[#008DEB] leading-[1.15]">
               {lang === "vi"
                 ? "Công nghệ, Sản phẩm và Giải pháp Tiên tiến"
                 : "Technology, Product Updates and Advanced Solutions"}
@@ -56,7 +56,7 @@ export default function NewsSection({ lang, articles }: NewsSectionProps) {
                     <span className="text-[#5A6A7E] font-tabular">{art.date}</span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#0A2540] group-hover:text-[#008DEB] transition-colors leading-snug font-[family-name:var(--font-space-grotesk)]">
+                  <h3 className="text-xl font-bold text-[#008DEB] group-hover:text-[#0A2540] transition-colors leading-snug">
                     {lang === "vi" ? art.titleVi : art.titleEn}
                   </h3>
 
