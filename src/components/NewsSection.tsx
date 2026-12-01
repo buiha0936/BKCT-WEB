@@ -65,8 +65,14 @@ export default function NewsSection({ lang, articles }: NewsSectionProps) {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.8px] text-[#008DEB]">
-                  {lang === "vi" ? "Đọc bài viết →" : "Read more →"}
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between font-mono text-xs sm:text-sm">
+                  <span className="font-bold uppercase tracking-[0.8px] text-[#008DEB]">
+                    {lang === "vi" ? "Đọc bài viết →" : "Read more →"}
+                  </span>
+                  <span className="text-[#5A6A7E]">
+                    {lang === "vi" ? "Tác giả: " : "By "}
+                    {art.author}
+                  </span>
                 </div>
               </Link>
             ))}

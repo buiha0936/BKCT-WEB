@@ -166,10 +166,15 @@ export default function ArticleModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-4">
-          <div className="font-mono text-xs sm:text-sm flex items-center gap-3">
+          <div className="font-mono text-xs sm:text-sm flex flex-wrap items-center gap-3">
             <span className="font-bold uppercase text-[#008DEB]">{tag}</span>
             <span className="text-slate-300">|</span>
             <span className="text-[#5A6A7E] font-tabular">{article.date}</span>
+            <span className="text-slate-300">|</span>
+            <span className="text-[#5A6A7E]">
+              {lang === "vi" ? "Tác giả: " : "Author: "}
+              {article.author}
+            </span>
           </div>
 
           <button

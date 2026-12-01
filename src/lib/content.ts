@@ -8,6 +8,7 @@ export interface ContentArticle {
   titleEn: string;
   tagVi: string;
   tagEn: string;
+  author: string;
   date: string;
   summaryVi: string;
   summaryEn: string;
@@ -141,8 +142,12 @@ export function readFolderArticles(
     const titleEn = meta.titleEn || titleVi;
     const summaryVi = meta.summary || fallback.summary;
     const summaryEn = meta.summaryEn || summaryVi;
-    const bodyVi = fallback.cleanedBody;
-    const bodyEn = meta.bodyEn || bodyVi;
+    const author = meta.author || "BKCT Co";
+
+    const enSplit = fallback.cleanedBody.split(/\n\s*<!--\s*en\s*-->\s*\n/i);
+    const bodyVi = enSplit[0].trim();
+    const bodyEn =
+      enSplit.length > 1 ? enSplit.slice(1).join("\n\n").trim() : meta.bodyEn || bodyVi;
 
     articles.push({
       id: `${relativeFolder}/${slug}`,
@@ -151,6 +156,7 @@ export function readFolderArticles(
       titleEn,
       tagVi: meta.tag || defaultTagVi,
       tagEn: meta.tagEn || defaultTagEn,
+      author,
       date: meta.date || fallbackDate,
       summaryVi,
       summaryEn,

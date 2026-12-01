@@ -58,8 +58,14 @@ export function NewsListClient({ articles }: { articles: ContentArticle[] }) {
                     {lang === "vi" ? art.summaryVi : art.summaryEn}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-slate-100 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.8px] text-[#008DEB]">
-                  {lang === "vi" ? "Đọc bài viết →" : "Read more →"}
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between font-mono text-xs sm:text-sm">
+                  <span className="font-bold uppercase tracking-[0.8px] text-[#008DEB]">
+                    {lang === "vi" ? "Đọc bài viết →" : "Read more →"}
+                  </span>
+                  <span className="text-[#5A6A7E]">
+                    {lang === "vi" ? "Tác giả: " : "By "}
+                    {art.author}
+                  </span>
                 </div>
               </Link>
             ))}
@@ -105,10 +111,15 @@ export function NewsArticleClient({ article }: { article: ContentArticle }) {
         </nav>
 
         <div className="space-y-4 border-b border-slate-200 pb-6">
-          <div className="font-mono text-xs sm:text-sm flex items-center gap-3">
+          <div className="font-mono text-xs sm:text-sm flex flex-wrap items-center gap-3">
             <span className="font-bold uppercase text-[#008DEB]">{tag}</span>
             <span className="text-slate-300">|</span>
             <span className="text-[#5A6A7E] font-tabular">{article.date}</span>
+            <span className="text-slate-300">|</span>
+            <span className="text-[#5A6A7E]">
+              {lang === "vi" ? "Tác giả: " : "Author: "}
+              {article.author}
+            </span>
           </div>
           <h1 className="text-3xl sm:text-4xl xl:text-[46px] font-bold text-[#008DEB] leading-[1.15]">
             {title}

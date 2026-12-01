@@ -3,6 +3,7 @@ title: "Kỹ thuật Quét Tia X (X-Ray Line Scan): Nguyên lý và Ứng dụng
 titleEn: "X-Ray Line Scan Technology: Operating Principles and Applications"
 tag: "Kiến thức Khoa học"
 tagEn: "Technical Brief"
+author: "BKCT Co"
 date: "2026-12-01"
 image: "/images/news/xray-linescan-baggage.jpg"
 summary: "Tìm hiểu nguyên lý định luật suy giảm bức xạ qua chùm tia hình quạt và mảng đầu dò tuyến tính 1D, tách vật liệu hai mức năng lượng và các ứng dụng trong NDT, an toàn thực phẩm và an ninh."
@@ -35,3 +36,32 @@ Quá trình tạo ảnh của hệ thống X-Ray Line Scan dựa trên định l
 - An toàn thực phẩm và nông sản: Tự động phát hiện dị vật có mật độ cao nằm bên trong bao bì kín (mảnh kim loại, thủy tinh, sỏi đá, mảnh xương vôi hóa trong thịt và thủy hải sản); đồng thời kiểm tra mức độ điền đầy, thiếu hụt sản phẩm hoặc lỗi kẹt dị vật tại mép hàn bao bì.
 - NDT công nghiệp: Soi chiếu mối hàn đường ống, bình áp lực để phát hiện rỗ khí, nứt vi mô hoặc không ngấu; kiểm tra cấu trúc bên trong cell pin lithium-ion, bo mạch điện tử nhiều lớp (PCB) và vật liệu composite hàng không.
 - An ninh hàng không và soi chiếu hàng hóa: Các máy soi hành lý tại sân bay, cửa khẩu sử dụng công nghệ X-Ray Line Scan với chế độ Dual-Energy để mã hóa màu sắc theo nhóm vật liệu (hữu cơ, vô cơ, kim loại), hỗ trợ phát hiện vũ khí, linh kiện điện tử và vật liệu cấm trong kiện hàng và xe tải container.
+
+<!-- en -->
+
+X-Ray Line Scan radiography is a continuous imaging technique built around a 1D Linear Array Detector, serving as a foundational method for Non-Destructive Testing (NDT), food safety inspection, and high-speed security screening. Unlike static frame capture with 2D flat-panel detectors, X-Ray Line Scan systems are engineered specifically for continuously moving conveyor lines.
+
+## 1. Operating Principles
+
+Image formation in an X-Ray Line Scan system is governed by the radiation attenuation law (Beer-Lambert law) as an object travels through a narrow fan-shaped X-ray beam:
+
+- Fan-Beam Collimation: An X-ray source emits radiation through a precision collimator to form a thin Fan-Beam slice perpendicular to the conveyor travel direction. Tight collimation substantially suppresses Compton scatter and sharpens edge contrast.
+- 1D Linear Array Detection: Rather than a large 2D sensor matrix, a single row of detector elements (typically CsI or CdWO₄ scintillators coupled to photodiodes) captures one transmission line at a time.
+- Continuous Line-by-Line Image Stitching: As the object moves across the beam at a synchronized speed, the Linear Array Detector acquires thousands of lines per second. Acquisition software stitches these consecutive lines in real time into a complete 2D radiograph free of wide-angle cone-beam distortion.
+- Dual-Energy Material Discrimination: Many modern X-Ray Line Scan systems stack two Linear Array Detector layers (low-energy layer above, high-energy layer below). From the attenuation ratio between the two energy bands, algorithms estimate effective atomic number (Z_eff) to distinguish organic matter (food, plastics, explosives), mixed materials, and metals or inorganic solids (steel, glass, stone).
+
+![X-Ray Line Scan baggage screening system in a security checkpoint](/images/news/xray-linescan-baggage.jpg)
+
+## 2. Technical Advantages of X-Ray Line Scan
+
+- High-speed in-line throughput: Matches continuous industrial conveyor speeds without stopping production.
+- Superior scatter rejection and zero geometric distortion: Imaging through a narrow Fan-Beam slit delivers a high Signal-to-Noise Ratio (SNR) and uniform spatial scale along the conveyor axis.
+- Flexible scaling for long objects: Easily inspects continuous or oversized items such as pipelines, long welds, and cargo containers where 2D area panels are physically constrained or cost-prohibitive.
+
+![Industrial X-ray inspection revealing internal structure of an integrated circuit package](/images/news/xray-ic-inspection.png)
+
+## 3. Key Application Domains
+
+- Food safety and agricultural quality control: Automatically detects high-density foreign bodies inside sealed packaging (metal fragments, glass shards, stones, and calcified bone in meat and seafood), while checking fill levels, missing items, and seal contamination.
+- Industrial NDT: Inspects pipeline and pressure-vessel welds for porosity, micro-cracks, and lack of fusion, as well as internal structures in lithium-ion battery cells, multilayer Printed Circuit Boards (PCBs), and aerospace composites.
+- Aviation security and cargo screening: Airport baggage and border cargo scanners use X-Ray Line Scan with Dual-Energy color coding (organic, inorganic, metal) to flag weapons, concealed electronics, and contraband in parcels and freight containers.

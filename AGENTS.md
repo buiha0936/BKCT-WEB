@@ -17,3 +17,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - Do NOT bold (`**...**`) non-heading text inside news articles; only headings (`##`, `###`, etc.) should be bold.
   - Use the simple phrase `định luật suy giảm bức xạ` (never use `định luật suy giảm bức xạ khác biệt`).
   - Once a technical term has been introduced with an abbreviation (e.g., `CT`, `NDT`, `HU`, `FBP`, `CBCT`, `X-Ray Line Scan`), use only the abbreviation in all subsequent occurrences in that article.
+  - Every news article MUST be bilingual (Vietnamese and English): provide `title`/`titleEn`, `summary`/`summaryEn` in frontmatter, and both Vietnamese and English bodies separated by `<!-- en -->` in the markdown file.
+  - Every article MUST include an `author` field in frontmatter; if no specific author is designated by the user, set `author: "BKCT Co"` by default.
