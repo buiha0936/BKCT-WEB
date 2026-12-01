@@ -7,3 +7,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## BKCT Website Default Rules (Mandatory)
+- **Default Font:** Always use **Roboto** (`var(--font-roboto)`) as the default display font across the entire website (`--font-sans` and `--font-mono` mapped to Roboto in `src/app/globals.css`, loaded with `subsets: ["latin", "vietnamese"]` in `src/app/layout.tsx`). Whenever publishing new articles or editing components, keep Roboto as the default font and do not introduce other font families.
+- **Article and Section Titles:** Render all article and section titles on light backgrounds in bold blue (`font-bold text-[#008DEB]`).
+- **Company Name:** Always use **Công ty Cổ phần BKCT** (Vietnamese) and **BKCT Joint Stock Company** (English).
+- **Copy Rules:** Replace `&` with `và` (Vietnamese) / `and` (English); never number product cards.

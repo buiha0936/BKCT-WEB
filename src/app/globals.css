@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-roboto), sans-serif;
+  --font-mono: var(--font-roboto), sans-serif;
+}
+
 :root {
   --bg-page: #FFFFFF;
   --bg-band: #F5F8FB;
@@ -26,6 +31,7 @@ html {
 body {
   background-color: var(--bg-page);
   color: var(--text-body);
+  font-family: var(--font-roboto), sans-serif;
   overflow-x: hidden;
 }
 
