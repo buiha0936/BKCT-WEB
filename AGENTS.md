@@ -13,3 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Article and Section Titles:** Render all article and section titles on light backgrounds in bold blue (`font-bold text-[#008DEB]`).
 - **Company Name:** Always use **Công ty Cổ phần BKCT** (Vietnamese) and **BKCT Joint Stock Company** (English).
 - **Copy Rules:** Replace `&` with `và` (Vietnamese) / `and` (English); never number product cards.
+- **News Article Writing Rules:**
+  - Do NOT bold (`**...**`) non-heading text inside news articles; only headings (`##`, `###`, etc.) should be bold.
+  - Use the simple phrase `định luật suy giảm bức xạ` (never use `định luật suy giảm bức xạ khác biệt`).
+  - Once a technical term has been introduced with an abbreviation (e.g., `CT`, `NDT`, `HU`, `FBP`, `CBCT`, `X-Ray Line Scan`), use only the abbreviation in all subsequent occurrences in that article.
