@@ -81,14 +81,14 @@ export default function ContactPageClient() {
                     EMAIL
                   </div>
                   <a
-                    href="mailto:bkctjsc@gmail.com"
+                    href="mailto:info@bkct.vn"
                     className="text-lg sm:text-xl font-bold text-[#008DEB] hover:text-[#0A2540] transition-colors"
                   >
-                    bkctjsc@gmail.com
+                    info@bkct.vn
                   </a>
                 </div>
                 <a
-                  href="mailto:bkctjsc@gmail.com"
+                  href="mailto:info@bkct.vn"
                   className="btn-press inline-flex items-center justify-center px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[1px] border-2 border-[#008DEB] text-[#008DEB] hover:bg-[#008DEB] hover:text-white self-start sm:self-center"
                 >
                   {lang === "vi" ? "Gửi Email" : "Send Email"}
@@ -131,8 +131,8 @@ export default function ContactPageClient() {
                 </div>
                 <p>
                   {lang === "vi"
-                    ? "Quý khách cũng có thể kết nối nhanh qua Zalo hoặc WhatsApp 0963387126 hoặc email bkctjsc@gmail.com."
-                    : "You may also reach us directly via Zalo or WhatsApp (+84 963 387 126) or bkctjsc@gmail.com."}
+                    ? "Quý khách cũng có thể kết nối nhanh qua Zalo hoặc WhatsApp 0963387126 hoặc email info@bkct.vn."
+                    : "You may also reach us directly via Zalo or WhatsApp (+84 963 387 126) or info@bkct.vn."}
                 </p>
               </div>
             ) : (

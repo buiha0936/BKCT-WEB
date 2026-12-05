@@ -164,8 +164,8 @@ export default function ProductDetailClient({
                 </div>
                 <div className="text-[#444444]">
                   Email:{" "}
-                  <a href="mailto:bkctjsc@gmail.com" className="text-[#008DEB] hover:underline">
-                    bkctjsc@gmail.com
+                  <a href="mailto:info@bkct.vn" className="text-[#008DEB] hover:underline">
+                    info@bkct.vn
                   </a>
                 </div>
               </div>
@@ -307,8 +307,8 @@ export default function ProductDetailClient({
           {formSubmitted ? (
             <div className="max-w-xl mx-auto p-5 border border-emerald-200 bg-emerald-50 text-emerald-800 text-center text-sm">
               {lang === "vi"
-                ? "Cảm ơn quý khách. Kỹ sư BKCT sẽ phản hồi sớm qua Zalo 0963 387 126 hoặc email bkctjsc@gmail.com."
-                : "Thank you. BKCT engineers will reply shortly via WhatsApp or bkctjsc@gmail.com."}
+                ? "Cảm ơn quý khách. Kỹ sư BKCT sẽ phản hồi sớm qua Zalo 0963 387 126 hoặc email info@bkct.vn."
+                : "Thank you. BKCT engineers will reply shortly via WhatsApp or info@bkct.vn."}
             </div>
           ) : (
             <form

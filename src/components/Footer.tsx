@@ -93,8 +93,8 @@ export default function Footer() {
                 Contact
               </div>
               <div>
-                <a href="mailto:bkctjsc@gmail.com" className="text-[#38BDF8] hover:underline font-medium">
-                  bkctjsc@gmail.com
+                <a href="mailto:info@bkct.vn" className="text-[#38BDF8] hover:underline font-medium">
+                  info@bkct.vn
                 </a>
               </div>
               <div className="text-slate-300 font-tabular">

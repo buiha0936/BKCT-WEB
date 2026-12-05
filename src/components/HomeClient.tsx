@@ -105,7 +105,7 @@ export default function HomeClient({ content }: HomeClientProps) {
               </div>
               <div>
                 <strong className="text-[#0A2540]">Email:</strong>{" "}
-                <span className="text-[#008DEB] font-medium">bkctjsc@gmail.com</span>
+                <span className="text-[#008DEB] font-medium">info@bkct.vn</span>
               </div>
               <div>
                 <strong className="text-[#0A2540]">
