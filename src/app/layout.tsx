@@ -77,11 +77,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  const gtmId =
-    process.env.NEXT_PUBLIC_GTM_ID ||
-    (gaId?.startsWith("GTM-") ? gaId : !gaId ? "GTM-PTFZ8QW9" : undefined);
-  const measurementId = gaId && !gaId.startsWith("GTM-") ? gaId : undefined;
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-PTFZ8QW9";
+  const measurementId =
+    process.env.NEXT_PUBLIC_GA_ID && !process.env.NEXT_PUBLIC_GA_ID.startsWith("GTM-")
+      ? process.env.NEXT_PUBLIC_GA_ID
+      : "G-GWJ0XJ99EK";
 
   return (
     <html
@@ -89,7 +89,7 @@ export default function RootLayout({
       className={`${roboto.variable} h-full antialiased`}
     >
       <head>
-        {gtmId && (
+        {gtmId ? (
           <>
             <script
               async
@@ -97,12 +97,11 @@ export default function RootLayout({
             />
             <script
               dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+                __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());${measurementId ? ` gtag('config', '${measurementId}');` : ""}`,
               }}
             />
           </>
-        )}
-        {measurementId && (
+        ) : measurementId ? (
           <>
             <script
               async
@@ -114,7 +113,7 @@ export default function RootLayout({
               }}
             />
           </>
-        )}
+        ) : null}
       </head>
       <body className="min-h-full flex flex-col font-[family-name:var(--font-roboto)] bg-white text-[#333333] selection:bg-[#008DEB]/15 selection:text-[#0A2540]">
         <script
