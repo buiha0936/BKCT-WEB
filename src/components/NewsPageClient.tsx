@@ -187,6 +187,43 @@ export function NewsArticleClient({ article }: { article: ContentArticle }) {
           })}
         </div>
 
+        <div className="border border-slate-200 bg-[#F5F8FB] p-6 sm:p-8 space-y-4">
+          <div className="space-y-1.5">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#008DEB]">
+              {lang === "vi"
+                ? "Gửi mẫu chụp thử và Nhận tư vấn kỹ thuật miễn phí"
+                : "Free Sample Scan and Technical Consultation"}
+            </h2>
+            <p className="text-sm sm:text-base text-[#333333] leading-relaxed">
+              {lang === "vi"
+                ? "Công ty Cổ phần BKCT hỗ trợ chụp thử mẫu vật thực tế (bo mạch, linh kiện đúc, pin, thực phẩm và vật liệu nghiên cứu) trên hệ thống CT, X-Ray Line Scan và đánh giá thiết bị đo bức xạ trước khi đầu tư."
+                : "BKCT Joint Stock Company provides free sample scanning (PCB assemblies, cast parts, batteries, food products, and research specimens) on our CT and X-Ray Line Scan systems, along with radiation detector evaluation."}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="/lien-he"
+              className="btn-press inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-[1.2px] bg-[#008DEB] text-white hover:bg-[#0A2540]"
+            >
+              {lang === "vi" ? "Gửi yêu cầu chụp thử mẫu" : "Request Sample Scan"}
+            </Link>
+            <a
+              href="mailto:info@bkct.vn"
+              className="btn-press inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-[#008DEB] text-xs font-bold text-[#008DEB] hover:bg-[#008DEB] hover:text-white"
+            >
+              info@bkct.vn
+            </a>
+            <a
+              href="https://zalo.me/0963387126"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-press inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-slate-300 text-xs font-bold text-[#0A2540] hover:border-[#008DEB] hover:text-[#008DEB] font-tabular"
+            >
+              Zalo / WhatsApp: 0963 387 126
+            </a>
+          </div>
+        </div>
+
         <div className="pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/tin-tuc"
@@ -195,10 +232,10 @@ export function NewsArticleClient({ article }: { article: ContentArticle }) {
             ← {lang === "vi" ? "Quay lại Tin tức" : "Back to News"}
           </Link>
           <Link
-            href="/lien-he"
+            href="/san-pham"
             className="btn-press px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-[1.2px] bg-[#008DEB] text-white hover:bg-[#0A2540]"
           >
-            {lang === "vi" ? "Liên hệ Kỹ sư BKCT" : "Consult BKCT Engineers"}
+            {lang === "vi" ? "Xem Danh mục Sản phẩm" : "Explore Products"}
           </Link>
         </div>
       </div>
