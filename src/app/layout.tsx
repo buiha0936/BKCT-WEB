@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { LangProvider } from "@/components/LangProvider";
 import Navbar from "@/components/Navbar";
@@ -81,7 +80,7 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const gtmId =
     process.env.NEXT_PUBLIC_GTM_ID ||
-    (gaId?.startsWith("GTM-") ? gaId : undefined);
+    (gaId?.startsWith("GTM-") ? gaId : !gaId ? "GTM-PTFZ8QW9" : undefined);
   const measurementId = gaId && !gaId.startsWith("GTM-") ? gaId : undefined;
 
   return (
@@ -89,33 +88,39 @@ export default function RootLayout({
       lang="vi"
       className={`${roboto.variable} h-full antialiased`}
     >
+      <head>
+        {gtmId && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+              }}
+            />
+          </>
+        )}
+        {measurementId && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${measurementId}');`,
+              }}
+            />
+          </>
+        )}
+      </head>
       <body className="min-h-full flex flex-col font-[family-name:var(--font-roboto)] bg-white text-[#333333] selection:bg-[#008DEB]/15 selection:text-[#0A2540]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
         />
-        {gtmId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="gtm-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
-            </Script>
-          </>
-        )}
-        {measurementId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${measurementId}');`}
-            </Script>
-          </>
-        )}
         <LangProvider>
           <Navbar />
           <div className="flex-1 flex flex-col">{children}</div>
