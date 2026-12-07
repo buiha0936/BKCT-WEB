@@ -11,7 +11,7 @@ image: "/images/articles/radguard-p45-000.png"
 
 ## 1. Giới thiệu chung
 
-**RADGUARD P45** là thiết bị đo lường, khảo sát nhiễm bẩn bề mặt và cảnh báo bức xạ thế hệ mới, kết hợp khả năng cơ động của máy khảo sát hiện trường với độ bền bỉ của một trạm giám sát bức xạ cố định 24/7. Thiết bị sử dụng đầu dò ống đếm Geiger-Müller dạng Pancake cửa sổ mica mỏng đường kính lớn **Ø45 mm** độ nhạy cao, tích hợp cơ cấu trượt lọc tia 3 vị trí nhận diện từ Hall tự động và cổng giao tiếp số **Smart Probe 5 chân (RS-485)** cho phép kết nối mở rộng với đầu dò nhấp nháy NaI(Tl)/CsI(Tl) hoặc đầu dò Neutron.
+**RADGUARD P45** là thiết bị đo suất liều, khảo sát nhiễm bẩn bề mặt và cảnh báo bức xạ do Công ty Cổ phần BKCT phát triển. Máy có thể cầm tay cơ động ngoài hiện trường hoặc đặt lên đế sạc để chạy như trạm giám sát cố định 24/7. Cảm biến chính là ống đếm Geiger-Müller dạng Pancake cửa sổ mica mỏng đường kính **Ø45 mm**, đi kèm thanh trượt lọc tia 3 vị trí nhận diện từ Hall tự động và cổng **Smart Probe 5 chân (RS-485)** dùng để nối thêm đầu dò nhấp nháy NaI(Tl)/CsI(Tl) hoặc đầu dò Neutron khi cần.
 
 ## 2. Bảng thông số kỹ thuật
 

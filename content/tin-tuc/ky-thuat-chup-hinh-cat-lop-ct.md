@@ -10,66 +10,80 @@ summary: "Tổng quan lịch sử phát triển từ biến đổi Radon (1917),
 summaryEn: "A verified technical overview of Computed Tomography from Johann Radon (1917) and the 1979 Nobel-winning work of Allan Cormack and Godfrey Hounsfield to sinogram reconstruction and applications across medicine, NDT, and materials science."
 ---
 
-Chụp cắt lớp điện toán (CT) là một trong những bước ngoặt quan trọng nhất của vật lý ứng dụng và kỹ thuật chẩn đoán hình ảnh hiện đại. Kỹ thuật này giải quyết triệt để hạn chế cố hữu của chụp X-quang quy ước: sự chồng lấp các cấu trúc ba chiều lên một mặt phẳng ảnh hai chiều.
+Trên một tấm phim X-quang thông thường, toàn bộ cấu trúc ba chiều của vật thể bị ép xuống một mặt phẳng hai chiều duy nhất. Xương, mô mềm hay khuyết tật nằm chồng lên nhau khiến bác sĩ và kỹ sư khó xác định vị trí chính xác theo chiều sâu. Chụp cắt lớp điện toán (CT) ra đời để giải quyết đúng điểm nghẽn này bằng cách tái tạo từng lát cắt ngang và dựng lại thể tích 3D từ nhiều góc chiếu.
 
 ## 1. Lịch sử hình thành và phát triển các hệ thống CT
 
-- Nền tảng toán học của Johann Radon (1917): Trước khi máy CT ra đời hơn nửa thế kỷ, nhà toán học người Áo Johann Radon đã công bố công trình chứng minh rằng một hàm hai chiều hoặc ba chiều bất kỳ có thể được tái tạo chính xác nếu biết tích phân đường của nó theo mọi góc chiếu (sau này gọi là Biến đổi Radon). Tuy nhiên, vào thời điểm đó chưa có máy tính đủ mạnh để thực hiện khối lượng tính toán khổng lồ này.
-- Đóng góp lý thuyết của Allan MacLeod Cormack (1963–1964): Nhà vật lý gốc Nam Phi làm việc tại Đại học Tufts (Hoa Kỳ) đã độc lập xây dựng mô hình toán học cho phép tính toán hệ số hấp thụ tia X tại từng điểm trên lát cắt ngang từ các phép đo suy giảm bên ngoài.
-- Nguyên mẫu thực nghiệm của Godfrey Newbold Hounsfield (1967–1971): Kỹ sư điện người Anh tại phòng thí nghiệm EMI đã độc lập thiết kế hệ thống quét tia X dạng chùm bút chì (pencil beam) kết hợp chuyển động tịnh tiến – quay và máy tính xử lý số liệu để dựng lại lát cắt ngang.
-- Ca chụp CT lâm sàng đầu tiên (01/10/1971): Tại Bệnh viện Atkinson Morley (London, Vương quốc Anh), nguyên mẫu máy CT đầu tiên do Hounsfield chế tạo cùng bác sĩ chẩn đoán hình ảnh thần kinh James Ambrose đã thực hiện thành công ca chụp não người đầu tiên, phát hiện rõ khối u thùy trán mà không cần can thiệp xâm lấn. Năm 1979, Allan Cormack và Godfrey Hounsfield cùng được trao Giải Nobel Sinh lý học hoặc Y học.
-- Sự tiến hóa qua các thế hệ máy CT: Từ thế hệ thứ nhất quét pencil beam tịnh tiến – quay mất nhiều phút cho một lát cắt, CT đã phát triển lên quét chùm tia hình quạt, quét xoắn ốc liên tục, CT đa dãy đầu dò, CT hai mức năng lượng, CT đếm photon, CT chùm tia hình nón (CBCT) và Micro-CT độ phân giải dưới micromet.
+Nền tảng toán học của CT thực tế xuất hiện sớm hơn máy chụp hơn nửa thế kỷ. Năm 1917, nhà toán học người Áo Johann Radon công bố bài toán chứng minh rằng một hàm hai chiều hoặc ba chiều bất kỳ có thể được khôi phục chính xác nếu biết tích phân đường của nó trên mọi góc chiếu, phép biến đổi này về sau mang tên Biến đổi Radon. Thời điểm đó chưa có máy tính đủ khả năng giải khối lượng phép tính khổng lồ này nên công trình chủ yếu nằm trên giấy.
+
+Đến giai đoạn 1963–1964, nhà vật lý gốc Nam Phi Allan MacLeod Cormack tại Đại học Tufts (Hoa Kỳ) độc lập xây dựng mô hình toán học tính hệ số hấp thụ tia X tại từng điểm trên mặt cắt ngang từ các phép đo suy giảm bên ngoài. Vài năm sau, từ 1967 đến 1971, kỹ sư điện người Anh Godfrey Newbold Hounsfield tại phòng thí nghiệm EMI tự thiết kế nguyên mẫu máy quét đầu tiên dùng chùm tia X dạng bút chì (pencil beam), kết hợp chuyển động tịnh tiến – quay và máy tính xử lý số liệu để dựng lát cắt.
+
+Cột mốc quyết định diễn ra vào ngày 01/10/1971 tại Bệnh viện Atkinson Morley (London, Vương quốc Anh). Nguyên mẫu máy CT của Hounsfield cùng bác sĩ chẩn đoán hình ảnh thần kinh James Ambrose đã thực hiện ca chụp não người đầu tiên và chỉ rõ một khối u thùy trán mà không cần phẫu thuật thăm dò. Năm 1979, Cormack và Hounsfield cùng nhận Giải Nobel Sinh lý học hoặc Y học cho công trình này.
+
+Từ những máy thế hệ đầu mất nhiều phút chỉ để quét một lát cắt bằng pencil beam tịnh tiến – quay, phần cứng CT đã thay đổi rất nhanh. Các hệ thống chuyển dần sang quét chùm tia hình quạt, quét xoắn ốc liên tục, CT đa dãy đầu dò, CT hai mức năng lượng, CT đếm photon, CT chùm tia hình nón (CBCT) và Micro-CT có độ phân giải dưới micromet.
 
 ![Nguyên mẫu hệ thống chụp cắt lớp CT đầu tiên do Godfrey Hounsfield phát triển tại phòng thí nghiệm EMI](/images/news/ct-history-emi-scanner.jpg)
 
 ## 2. Nguyên lý hoạt động và tái tạo ảnh
 
-Một chu trình chụp CT gồm bốn bước cơ bản:
+Một chu trình chụp và dựng ảnh CT đi qua bốn giai đoạn nối tiếp nhau.
 
-- Thu nhận dữ liệu đa góc chiếu: Nguồn phát tia X và hệ thống đầu dò quay quanh mẫu vật (hoặc mẫu vật quay trên bàn xoay chính xác trong các hệ thống CT công nghiệp và Micro-CT). Tại hàng trăm đến hàng nghìn góc chiếu, đầu dò đo cường độ tia X suy giảm sau khi đi xuyên qua vật thể theo định luật suy giảm bức xạ (định luật Beer-Lambert).
-- Lập biểu đồ Sinogram: Toàn bộ dữ liệu suy giảm đo được ở mọi góc chiếu được sắp xếp thành một ma trận hai chiều gọi là sinogram (biểu diễn của dữ liệu trong miền Biến đổi Radon).
-- Thuật toán tái tạo ảnh: Máy tính giải bài toán ngược của Biến đổi Radon bằng các thuật toán như Chiếu ngược có lọc (FBP), thuật toán FDK cho CBCT 3D, hoặc tái tạo lặp kết hợp học sâu để dựng lại lát cắt 2D và thể tích 3D.
-- Thang đơn vị Hounsfield (HU): Trong CT y học và định lượng mật độ, giá trị suy giảm tuyến tính tại mỗi điểm ảnh (voxel) được chuẩn hóa theo thang HU, lấy nước cất làm mốc 0 HU và không khí là −1000 HU.
+Đầu tiên là khâu thu nhận dữ liệu đa góc chiếu. Nguồn phát tia X và đầu dò quay quanh mẫu vật, hoặc trong các máy CT công nghiệp và Micro-CT thì mẫu vật được đặt trên bàn xoay chính xác. Qua hàng trăm đến hàng nghìn góc chiếu, đầu dò đo cường độ tia X còn lại sau khi xuyên qua vật thể dựa trên định luật suy giảm bức xạ (định luật Beer-Lambert).
+
+Toàn bộ các dải dữ liệu suy giảm thu được theo từng góc chiếu sau đó được xếp thành một ma trận hai chiều gọi là sinogram. Có thể hình dung sinogram như bản đồ lưu trữ dữ liệu thô của vật thể trong miền Biến đổi Radon trước khi đưa vào tính toán.
+
+Ở bước tái tạo, máy tính giải bài toán ngược của Biến đổi Radon để đưa dữ liệu từ sinogram trở về không gian ảnh thực. Các thuật toán phổ biến hiện nay gồm Chiếu ngược có lọc (FBP) cho quét lát cắt chuẩn, thuật toán FDK cho CBCT 3D, hoặc các phương pháp tái tạo lặp kết hợp học sâu nhằm giảm nhiễu và liều tia.
+
+Cuối cùng, với CT y học và các bài toán định lượng mật độ, hệ số suy giảm tuyến tính tại từng điểm ảnh (voxel) được quy đổi sang thang đơn vị Hounsfield (HU). Trong thang chuẩn này, nước cất được gán mốc 0 HU và không khí là −1000 HU.
 
 ![Biểu đồ Sinogram từ biến đổi Radon của mẫu chuẩn Shepp-Logan trong tái tạo ảnh CT](/images/news/ct-radon-sinogram.png)
 
 ## 3. Ứng dụng của CT trong các lĩnh vực
 
-- Y học và chẩn đoán hình ảnh: Phát hiện nhanh đột quỵ cấp, xuất huyết nội sọ, chấn thương đa cơ quan, thuyên tắc phổi, tầm soát và đánh giá giai đoạn khối u, cũng như chụp CBCT nha khoa và lập kế hoạch xạ trị.
-- Kiểm tra không phá hủy (NDT) và đo lường công nghiệp: Kiểm tra khuyết tật bên trong vật đúc kim loại, mối hàn, linh kiện hàng không, pin lithium-ion và bo mạch điện tử (PCB/BGA) với độ chính xác đo lường hình học 3D.
-- Khoa học vật liệu, địa chất và cổ sinh vật học: Phân tích cấu trúc lỗ rỗng 3D của vật liệu xốp, vật liệu composite, mẫu lõi đá dầu khí và khảo sát hóa thạch hoặc cổ vật quý hiếm mà không làm hư hại mẫu.
+Trong y học, CT là công cụ tuyến đầu khi cần quyết định nhanh. Bác sĩ dựa vào ảnh lát cắt để phát hiện đột quỵ cấp, xuất huyết nội sọ, chấn thương đa cơ quan, thuyên tắc phổi hoặc đánh giá giai đoạn khối u. Ngoài chẩn đoán tổng quát, CBCT nha khoa và hệ thống CT mô phỏng còn phục vụ trực tiếp cho việc lập kế hoạch xạ trị.
+
+Sang lĩnh vực kiểm tra không phá hủy (NDT) và đo lường công nghiệp, CT giúp kỹ sư nhìn thấu bên trong chi tiết mà không cần cắt phá mẫu. Phương pháp này được dùng nhiều để tìm rỗ khí trong vật đúc kim loại, kiểm tra mối hàn, linh kiện hàng không, cấu trúc điện cực pin lithium-ion và các mối hàn ẩn trên bo mạch điện tử (PCB/BGA) với độ chính xác đo lường 3D.
+
+Bên cạnh công nghiệp chế tạo, các nhà nghiên cứu khoa học vật liệu, địa chất và cổ sinh vật học cũng khai thác Micro-CT để đo mạng lưới lỗ rỗng 3D của vật liệu xốp, vật liệu composite hay mẫu lõi đá dầu khí. Những mẫu hóa thạch và cổ vật quý hiếm nhờ vậy có thể được khảo sát chi tiết cấu trúc bên trong mà vẫn giữ nguyên vẹn hình hài ban đầu.
 
 ![Ảnh tái tạo cấu trúc vi mô 3D bằng kỹ thuật chụp cắt lớp Micro-CT](/images/hero/micro-ct-3d-real.jpg)
 
 <!-- en -->
 
-Computed Tomography (CT) is one of the most consequential breakthroughs in applied physics and modern diagnostic imaging. It directly overcomes the fundamental limitation of conventional projection radiography: the superposition of three-dimensional internal structures onto a single two-dimensional film or detector plane.
+On a standard X-ray film, an entire three-dimensional object is flattened onto a single two-dimensional plane. Bone, soft tissue, and internal defects overlap along the beam path, making depth localization difficult for clinicians and engineers alike. Computed Tomography (CT) solves that problem by reconstructing individual cross-sectional slices and 3D volumes from multi-angle projections.
 
 ## 1. History and Evolution of CT Systems
 
-- Mathematical foundation by Johann Radon (1917): More than half a century before the first scanner was built, Austrian mathematician Johann Radon proved that any 2D or 3D function can be mathematically reconstructed from the full set of its line integrals across all angles (now known as the Radon Transform). At the time, however, computing hardware did not exist to perform the required calculations.
-- Theoretical framework by Allan MacLeod Cormack (1963–1964): Working at Tufts University in the United States, South African-born physicist Allan Cormack independently formulated a practical mathematical method to compute local X-ray absorption coefficients across cross-sections from external attenuation measurements.
-- Experimental prototype by Godfrey Newbold Hounsfield (1967–1971): British electrical engineer Godfrey Hounsfield at EMI Laboratories independently designed a working scanner using a collimated pencil beam with translate-rotate motion paired with computer reconstruction.
-- First clinical CT scan (October 1, 1971): At Atkinson Morley Hospital in London, UK, Hounsfield's prototype scanner—operated with neuroradiologist Dr. James Ambrose—performed the first human brain scan, clearly revealing a frontal-lobe tumor without invasive surgery. In 1979, Cormack and Hounsfield shared the Nobel Prize in Physiology or Medicine.
-- Evolution across scanner generations: Starting from slow first-generation translate-rotate pencil-beam scanners, CT evolved into fan-beam geometries, continuous helical/spiral scanning, multi-slice detector arrays, Dual-Energy CT, Photon-Counting CT, Cone-Beam CT (CBCT), and sub-micron Micro-CT.
+The mathematical foundation of CT predates the first working scanner by more than fifty years. In 1917, Austrian mathematician Johann Radon proved that any 2D or 3D function can be reconstructed from the complete set of its line integrals across all angles, a formulation now known as the Radon Transform. At the time, computing hardware did not exist to handle the sheer volume of arithmetic required, so the theory remained on paper.
+
+During 1963–1964, South African-born physicist Allan MacLeod Cormack at Tufts University in the United States independently derived a mathematical method to calculate local X-ray absorption coefficients across a slice from external attenuation readings. A few years later, between 1967 and 1971, British electrical engineer Godfrey Newbold Hounsfield at EMI Laboratories built an experimental scanner pairing a collimated pencil beam with translate-rotate mechanical motion and computer reconstruction.
+
+The turning point came on October 1, 1971, at Atkinson Morley Hospital in London, UK. Working alongside neuroradiologist Dr. James Ambrose, Hounsfield's prototype performed the first clinical brain scan and clearly exposed a frontal-lobe tumor without exploratory surgery. Cormack and Hounsfield shared the 1979 Nobel Prize in Physiology or Medicine.
+
+Hardware progressed quickly after those early translate-rotate units, which needed several minutes per slice. Modern CT has branched into fan-beam geometries, continuous helical scanning, multi-slice detector arrays, Dual-Energy CT, Photon-Counting CT, Cone-Beam CT (CBCT), and sub-micron Micro-CT.
 
 ![Historic EMI prototype CT scanner developed by Godfrey Hounsfield](/images/news/ct-history-emi-scanner.jpg)
 
 ## 2. Operating Principles and Image Reconstruction
 
-A CT acquisition and reconstruction cycle consists of four core steps:
+A complete CT scan and reconstruction workflow moves through four stages.
 
-- Multi-angle projection acquisition: An X-ray source and detector array rotate around the object (or the sample rotates on a precision stage in industrial CT and Micro-CT). Across hundreds to thousands of angles, detectors measure attenuated X-ray intensity governed by the radiation attenuation law (Beer-Lambert law).
-- Sinogram formation: Attenuation profiles from all projection angles are organized into a 2D matrix called a sinogram, representing the object in the Radon Transform domain.
-- Tomographic reconstruction: Computers invert the Radon Transform using Filtered Back-Projection (FBP), the FDK algorithm for 3D CBCT, or iterative and physics-informed deep learning reconstruction to generate 2D slices and 3D volumes.
-- Hounsfield Units (HU): In clinical CT and quantitative density analysis, linear attenuation values at each voxel are normalized to the HU scale, defined with distilled water at 0 HU and air at −1000 HU.
+First, the system acquires projections from multiple angles. Either the X-ray tube and detectors orbit the subject, or in industrial CT and Micro-CT the sample turns on a precision rotary stage. Across hundreds to thousands of angles, the detector records how much X-ray intensity remains after passing through the object according to the radiation attenuation law (Beer-Lambert law).
+
+All attenuation profiles measured across these angles are stacked into a 2D matrix called a sinogram. This matrix stores the raw projection data in the Radon Transform domain before image calculation begins.
+
+Next, reconstruction software inverts the Radon Transform to map the sinogram back into spatial slices. Common solvers include Filtered Back-Projection (FBP) for standard slice scanning, the FDK algorithm for 3D CBCT, and iterative or physics-informed deep learning methods that suppress noise at lower doses.
+
+Finally, in clinical CT and quantitative density studies, the linear attenuation value at each voxel is scaled to Hounsfield Units (HU). On this reference scale, distilled water is set to 0 HU and air to −1000 HU.
 
 ![Radon transform sinogram of the Shepp-Logan phantom used in CT reconstruction](/images/news/ct-radon-sinogram.png)
 
 ## 3. Applications Across Fields
 
-- Clinical medicine and diagnostics: Rapid evaluation of acute stroke, intracranial hemorrhage, trauma, pulmonary embolism, tumor staging, dental CBCT, and radiation therapy planning.
-- Industrial Non-Destructive Testing (NDT) and metrology: Internal defect detection in metal castings, welds, aerospace components, lithium-ion batteries, and Printed Circuit Boards (PCBs/BGAs) with quantitative 3D dimensional metrology.
-- Materials science, geology, and paleontology: 3D pore-network analysis of porous media and composites, petroleum core analysis, and non-destructive study of fossils and cultural heritage artifacts.
+In clinical medicine, CT is often the fastest way to get actionable answers in acute care. Physicians rely on cross-sectional imaging to assess acute stroke, intracranial hemorrhage, trauma, pulmonary embolism, and tumor staging, while dental CBCT and simulation CT support radiation therapy planning.
+
+In industrial Non-Destructive Testing (NDT) and metrology, CT lets engineers inspect internal geometry without cutting the part open. Common tasks include spotting porosity in metal castings, checking welds, inspecting aerospace components, analyzing lithium-ion battery electrodes, and measuring hidden solder joints on Printed Circuit Boards (PCBs/BGAs) in 3D.
+
+Researchers in materials science, geology, and paleontology also use Micro-CT to quantify 3D pore networks in porous media, composites, and petroleum core samples. Fragile fossils and museum artifacts can be studied down to microscopic internal features while remaining completely intact.
 
 ![3D microstructural reconstruction from Micro-CT tomographic data](/images/hero/micro-ct-3d-real.jpg)

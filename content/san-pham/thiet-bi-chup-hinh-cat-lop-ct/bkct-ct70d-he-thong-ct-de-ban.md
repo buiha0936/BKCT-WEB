@@ -9,16 +9,16 @@ summary: Model BKCT-CT70D (70 kV, tiêu điểm 50 µm, tấm thu phẳng FPD 10
 summaryEn: Model BKCT-CT70D (70 kV, 50 µm focal spot, 100 µm FPD) is a compact, self-shielded desktop cone-beam CT and X-ray system for university training, non-destructive testing, and 3D materials research.
 ---
 
-**BKCT-CT70D** là hệ thống chụp cắt lớp vi tính chùm tia hình nón (Cone-Beam CT) và soi chiếu X-quang để bàn do BKCT phát triển, giải quyết bài toán chi phí đầu tư và diện tích phòng chì chuyên dụng trong một thiết kế khép kín, an toàn và trực quan ngay trên bàn thí nghiệm tiêu chuẩn.
+**BKCT-CT70D** là hệ thống chụp cắt lớp vi tính chùm tia hình nón (Cone-Beam CT) và soi chiếu X-quang để bàn do Công ty Cổ phần BKCT phát triển. Toàn bộ buồng chụp được che chắn khép kín để đặt trực tiếp trên bàn thí nghiệm tiêu chuẩn mà không cần xây dựng phòng chì riêng, giảm đáng kể chi phí đầu tư và diện tích lắp đặt.
 
 ![Hệ thống chụp cắt lớp CT và X-quang để bàn BKCT-CT70D](/images/articles/bkct-cbct-desk-front.png)
 
-## Kiến trúc thiết kế và giá trị nổi bật
+## Kiến trúc thiết kế
 
-- **Giá trị kép Đào tạo trực quan và Nghiên cứu chuyên sâu:** Trang bị cửa sổ kính chì trong suốt kết hợp đèn chiếu sáng khoang mẫu, cho phép sinh viên và nhà nghiên cứu quan sát trực tiếp chuyển động quay, tịnh tiến của mẫu song song với hình ảnh X-quang trên màn hình.
-- **Hệ cơ khí định vị và phóng đại linh hoạt:** Mâm xoay mẫu đặt trên ray dẫn hướng tuyến tính bên trong buồng máy, dễ dàng thay đổi khoảng cách từ nguồn phát đến mẫu để điều chỉnh độ phóng đại hình học.
-- **Vận hành kép thuận tiện:** Mặt trước tích hợp bảng điều khiển trực tiếp gồm màn hình hiển thị thông số, đèn báo phát tia, phím chức năng và ổ khóa cơ khí an toàn; đồng thời đồng bộ với trạm máy tính xử lý ảnh 3D.
-- **Cụm cổng giao tiếp mở rộng thực hành:** Bên hông phải trang bị sẵn 8 cổng kết nối tín hiệu đo lường ngoại vi, hỗ trợ các bài thí nghiệm vật lý hạt nhân, đo liều bức xạ và nghiên cứu mở rộng.
+- **Quan sát trực tiếp trong khoang chụp:** Cửa sổ kính chì trong suốt kết hợp đèn chiếu sáng bên trong giúp sinh viên và người vận hành theo dõi chuyển động quay, tịnh tiến của mẫu song song với ảnh X-quang trên màn hình.
+- **Thay đổi độ phóng đại linh hoạt:** Mâm xoay mẫu đặt trên ray dẫn hướng tuyến tính bên trong buồng máy, cho phép điều chỉnh khoảng cách từ nguồn phát đến mẫu để thay đổi độ phóng đại hình học.
+- **Điều khiển tại máy và trên trạm PC:** Mặt trước tích hợp màn hình thông số, đèn báo phát tia, phím chức năng và ổ khóa cơ khí an toàn, đồng bộ trực tiếp với máy tính xử lý tái tạo ảnh 3D.
+- **Mở rộng thí nghiệm đo lường:** Bên hông phải bố trí sẵn 8 cổng kết nối tín hiệu ngoại vi, phục vụ các bài thực hành vật lý hạt nhân, đo liều bức xạ và ghép nối cảm biến.
 
 ![Phối cảnh góc nhìn bên trái và cụm điều khiển BKCT-CT70D](/images/articles/bkct-cbct-desk-left.png)
 

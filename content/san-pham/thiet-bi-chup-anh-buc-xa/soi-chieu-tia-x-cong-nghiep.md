@@ -9,16 +9,16 @@ summary: Thiết bị soi chiếu tia X công nghiệp nội địa hóa tích h
 summaryEn: The first locally engineered and manufactured AI-integrated industrial X-ray inspection system in Vietnam, built with SUS316 stainless steel at belt speeds up to 2 m/s.
 ---
 
-Hệ thống soi chiếu tia X công nghiệp đa năng tích hợp trí tuệ nhân tạo (AI) là **thiết bị nội địa hóa tích hợp AI lần đầu tiên được nghiên cứu, thiết kế và sản xuất hoàn toàn tại Việt Nam** bởi đội ngũ kỹ sư BKCT. Thiết bị giúp nhìn xuyên thấu bên trong sản phẩm mà không cần cắt mở hay tháo dỡ bao bì, đáp ứng kiểm soát chất lượng 100 phần trăm trên dây chuyền công nghiệp.
+Hệ thống soi chiếu tia X công nghiệp tích hợp trí tuệ nhân tạo (AI) do Công ty Cổ phần BKCT nghiên cứu, thiết kế và chế tạo trong nước. Máy cho phép kiểm tra cấu trúc bên trong sản phẩm ngay trên dây chuyền mà không cần cắt mở bao bì, đáp ứng tỷ lệ kiểm soát 100% ở tốc độ băng tải cao.
 
 ![Hệ thống soi chiếu tia X công nghiệp tích hợp AI của BKCT](/images/articles/xray-soi-chieu-machine.jpg)
 
-## Ưu điểm nổi bật của thiết bị nội địa hóa
+## Đặc điểm kỹ thuật nổi bật
 
-- **Làm chủ hoàn toàn công nghệ tại Việt Nam:** Từ phần cứng nguồn phát, cảm biến thu nhận đến phần mềm xử lý ảnh AI giao diện tiếng Việt trực quan, dễ dàng tùy biến theo yêu cầu riêng của từng nhà máy.
-- **Kết cấu Inox SUS316 bền bỉ:** Chống ăn mòn hóa chất và hơi ẩm mặn, phù hợp từ xưởng may mặc khô ráo đến nhà máy chế biến thủy hải sản khắc nghiệt.
-- **An toàn bức xạ tuyệt đối:** Buồng chiếu bọc chì T4 chuyên dụng kết hợp rèm chì hai đầu và công tắc khóa liên động tự động ngắt nguồn phát khi mở nắp.
-- **Tháo lắp bảo dưỡng nhanh:** Thiết kế dạng module khóa gài giúp vệ sinh dây băng tải PU và bảo trì cuối ca chỉ trong vài phút.
+- **Thiết kế và chế tạo trong nước:** BKCT làm chủ từ phần cứng nguồn phát, cảm biến thu nhận đến phần mềm xử lý ảnh AI giao diện tiếng Việt, thuận tiện hiệu chỉnh theo mẫu sản phẩm riêng của từng nhà máy.
+- **Khung vỏ Inox SUS316:** Chống ăn mòn hóa chất và hơi ẩm mặn, dùng được từ xưởng may mặc khô ráo đến nhà máy chế biến thủy hải sản.
+- **Che chắn an toàn bức xạ:** Buồng chiếu bọc chì T4 kết hợp rèm chì hai đầu và công tắc khóa liên động tự động ngắt nguồn phát khi mở nắp kiểm tra.
+- **Bảo trì nhanh cuối ca:** Kết cấu khóa gài dạng module giúp tháo lắp vệ sinh dây băng tải PU chỉ trong vài phút.
 
 ## Ứng dụng đa ngành trong sản xuất
 
